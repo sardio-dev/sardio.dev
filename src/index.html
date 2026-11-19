@@ -76,21 +76,18 @@
     <header class="v13-site-header">
       <div class="v13-nav">
         <a class="v13-logo" href="#hero" aria-label="SardIO home">
-          <svg class="v13-logo-mark" viewBox="40 140 770 820" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <path id="chain-a" d="
-                M 388 307 L 387 246 C 358 218 316 219 282 237 C 235 262 222 310 242 352 C 260 392 305 419 361 453 C 420 489 466 520 476 559 C 481 578 480 593 476 607
-                M 372 489 L 370 522 C 369 567 397 602 444 632 C 460 642 476 648 491 652 C 547 686 592 713 610 753 C 630 795 617 843 570 868 C 536 886 494 887 465 859 L 464 798"/>
-              <path id="chain-b" d="
-                M 286 568 C 321 563 342 536 337 503 C 330 459 285 436 238 444 C 164 457 121 525 132 600 C 143 678 207 724 283 734 C 350 742 398 730 420 712
-                M 428 403 C 465 374 515 358 572 365 C 661 373 727 436 739 516 C 751 601 697 654 634 660 C 582 665 540 642 527 607 C 515 572 537 537 580 528"/>
-            </defs>
-            <g fill="none" stroke-width="66" stroke-linecap="round" stroke-linejoin="round">
-              <use href="#chain-b" stroke="#b83b14"/>
-              <use href="#chain-a" stroke="#ff5a1f"/>
-            </g>
-          </svg>
-          <span class="v13-logo-wordmark"><span class="beam-fragment beam-neutral" data-beam-text="sard" data-beam-response=".24">sard</span><b class="beam-fragment beam-accent" data-beam-text="IO" data-beam-response=".28">IO</b></span>
+          <span class="v13-logo-wordmark"><span class="beam-fragment beam-neutral" data-beam-text="sard" data-beam-response=".24">sard</span><svg class="v13-logo-io" viewBox="-20 -2.6 82 105.2" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="sardio-t"><rect x="-80" y="-80" width="260" height="130"/></clipPath>
+    <clipPath id="sardio-b"><rect x="-80" y="50" width="260" height="130"/></clipPath>
+    <mask id="sardio-ma" maskUnits="userSpaceOnUse" x="-80" y="-80" width="260" height="260"><rect x="-80" y="-80" width="260" height="260" fill="#fff"/><g clip-path="url(#sardio-b)"><path d="M54.3 59.6A28 28 0 1 1 54.3 40.4" fill="none" stroke="#000" stroke-width="15"/></g></mask>
+    <mask id="sardio-mb" maskUnits="userSpaceOnUse" x="-80" y="-80" width="260" height="260"><rect x="-80" y="-80" width="260" height="260" fill="#fff"/><g clip-path="url(#sardio-t)"><path d="M-14 57L-14 82.6A14 14 0 0 0 14 82.6L14 17.4A14 14 0 0 0 -14 17.4L-14 43" fill="none" stroke="#000" stroke-width="15"/></g></mask>
+  </defs>
+  <g fill="none" stroke-width="12" stroke-linecap="round">
+    <path d="M-14 57L-14 82.6A14 14 0 0 0 14 82.6L14 17.4A14 14 0 0 0 -14 17.4L-14 43" stroke="#b83b14" mask="url(#sardio-ma)"/>
+    <path d="M54.3 59.6A28 28 0 1 1 54.3 40.4" stroke="#ff5a1f" mask="url(#sardio-mb)"/>
+  </g>
+          </svg></span>
         </a>
         <button class="v13-menu-button" id="v13MenuButton" type="button" aria-expanded="false" aria-controls="v13SiteMenu" aria-label="Open navigation"><span></span><span></span></button>
         <nav class="v13-menu" id="v13SiteMenu" aria-label="Main navigation">

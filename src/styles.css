@@ -219,3 +219,33 @@ body:has(.v13-page.is-lit){background:#f7f4ee}
 .v13-founder-avatar img{
   filter:brightness(1.45) contrast(.94) saturate(1.06);
 }
+
+/* Accessibility and spacing pass. The brand orange is only 2.8:1 on the light surface, so small accent text
+   uses a darker text-only shade and the primary button a darker fill. Touch targets are 44px, and the gaps
+   between sections follow the content instead of the viewport height. */
+.v13-page{--pop-text:#ff8a57;--pop-btn:#ad512b}
+.v13-page.is-lit{--pop-text:#b83b14;--pop-btn:#c4410f}
+.v13-kicker,.v13-product-teaser,.v13-eyebrow,.v13-card-number,.v13-link,.v13-form-status,.v13-founder-role,
+.v13-why-now h3,.v13-about-detail h3,.v13-snapshot span,.v13-contact-link small,.v13-secondary b,
+.v13-menu a:hover,.v13-menu a[aria-current="page"]{color:var(--pop-text)}
+.v13-primary{background:var(--pop-btn);min-height:44px;padding:13px 22px;font-size:14px}
+.v13-secondary{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px;opacity:.85}
+.v13-logo{min-height:44px}
+.v13-menu a{padding:15px 8px;margin:-15px -8px}
+.v13-menu a[aria-current="page"]:after{bottom:8px}
+.v13-menu-button,.v13-theme-toggle{width:44px;height:44px;top:-1px}
+.v13-menu-button{right:52px}
+.v13-menu-button span{left:14px}
+.v13-menu-button span:first-child{top:18px}
+.v13-menu-button span:last-child{top:25px}
+.v13-menu-button[aria-expanded="true"] span:first-child,.v13-menu-button[aria-expanded="true"] span:last-child{top:21px}
+.v13-kicker,.v13-eyebrow,.v13-card-number,.v13-field label,.v13-about-detail h3{font-size:12px}
+.v13-snapshot span{font-size:11px}
+.v13-form-status{opacity:.9;font-size:14px}
+.v13-footer{font-size:12.5px;opacity:.82}
+.v13-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.v13-section,.v13-waitlist-section{padding-block:clamp(64px,7vw,96px)}
+#contact{padding-top:clamp(64px,7vw,96px);min-height:0}
+
+/* The I + O link mark stands in for the letters "IO" in the wordmark, sized to the cap height. */
+.v13-logo-io{display:block;flex:none;width:.62em;height:.8em;margin:0 0 -.04em .09em}
