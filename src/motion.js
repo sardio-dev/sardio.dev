@@ -196,7 +196,7 @@
     card.setAttribute('aria-hidden', 'true');
     card.innerHTML = `<div class="sx-tool"><div class="sx-prompt"><span>›</span> summarise my lease</div>
       <div class="sx-answer">Rent rises 3% on 1 March <code>§4.2</code>. Notice period is three months <code>§9</code>.<br>No pet clause found, so I won't guess.</div>
-      <div class="sx-verified">✓ Every answer cited from your document</div></div>`;
+      <div class="sx-verified">✓ Cited from your document</div></div>`;
     hero.querySelector('.v13-copy')?.append(card);
     heroIn = () => g.fromTo(card, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1, ease: EASE.enter, delay: 0.25 });
   }
