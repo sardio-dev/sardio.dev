@@ -310,6 +310,11 @@
     sections.forEach((section) => observer.observe(section));
   }
 
+  // Sign-ups are stored as responses to the "SardIO waitlist" Google Form.
+  const WAITLIST_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSdnEKtCtaS-LHGjxOIaAfuXbRO6DIegfuQxPvYlwI1pZyd0Bg/formResponse';
+  const WAITLIST_EMAIL_FIELD = 'entry.1619426584';
+  const WAITLIST_SUCCESS = 'You are on the list. We will email you when there is something to try.';
+
   function handleWaitlistSubmit(event) {
     event.preventDefault();
     if (!form || !status) return;
@@ -319,10 +324,28 @@
       return;
     }
     const email = document.getElementById('waitlistEmail')?.value.trim();
-    const subject = encodeURIComponent('SardIO early access');
-    const body = encodeURIComponent(`Please add ${email} to the SardIO early access list.`);
-    status.textContent = 'Opening your email app…';
-    window.location.href = `mailto:hello@sardio.dev?subject=${subject}&body=${body}`;
+    // A filled honeypot means a bot: report success without storing anything.
+    if (form.elements.company?.value) {
+      status.textContent = WAITLIST_SUCCESS;
+      return;
+    }
+    const button = form.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    status.textContent = 'Adding you to the list…';
+    // Google Forms sends no CORS headers, so the response is opaque: a resolved
+    // request means it was delivered, and only a network failure rejects.
+    fetch(WAITLIST_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams({[WAITLIST_EMAIL_FIELD]: email}),
+    }).then(() => {
+      form.reset();
+      status.textContent = WAITLIST_SUCCESS;
+    }).catch(() => {
+      status.innerHTML = 'That did not go through. Please try again, or email <a href="mailto:hello@sardio.dev?subject=SardIO%20early%20access">hello@sardio.dev</a>.';
+    }).finally(() => {
+      if (button) button.disabled = false;
+    });
   }
 
   form?.addEventListener('submit', handleWaitlistSubmit);

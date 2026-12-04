@@ -185,6 +185,9 @@
 }
 .v13-field input::placeholder{color:currentColor;opacity:.42}
 .v13-form-status{max-width:430px;opacity:.76}
+.v13-form-status a,.v13-form-note a{color:inherit}
+.v13-form-note{max-width:430px;margin:0;font-size:12px;line-height:1.6;opacity:.6}
+.v13-form-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .v13-footer-right{display:flex;align-items:center;justify-content:flex-end;gap:28px}
 .v13-social-links{display:flex;gap:17px;white-space:nowrap}
 .v13-social-links a{opacity:.82;text-decoration:none;transition:color .2s,opacity .2s}
