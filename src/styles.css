@@ -252,6 +252,120 @@ body:has(.v13-page.is-lit){background:#f7f4ee}
 
 /* Logo lockup (sardio-logo kit): "sard" in Geist Medium, tracking -1%, followed by the Linked IO disc,
    which stands in for the letters "IO". Disc diameter = height of the "d" plus overshoot; gap = .05em. */
-@font-face{font-family:"Geist Logo";src:url("geist-logo-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Logo";src:url("geist-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("geist-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 .v13-logo-wordmark{font-family:"Geist Logo","Segoe UI",Arial,sans-serif;font-weight:500;letter-spacing:-.01em}
 .v13-logo-io{display:block;flex:none;width:.7233em;height:.7233em;margin:0 0 -.0133em .05em}
+
+/* ==========================================================================
+   2026-12 refresh: Geist type, motion layer (motion.js), name story, principles,
+   lit cards, footer wordmark. Static layouts are the default; .sx-motion and
+   .is-pinned add the motion-only states, so no-JS and reduced-motion read cleanly.
+   ========================================================================== */
+.v13-page{font-family:"Geist",-apple-system,"Segoe UI",Arial,sans-serif}
+.v13-title{font-weight:380;letter-spacing:-.052em}
+.v13-section h2,.v13-quote{font-weight:360;letter-spacing:-.048em}
+.v13-body,.v13-lead,.v13-about-intro p{letter-spacing:-.005em}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:clip}
+
+/* Lamp: the heading the beam rests on */
+.sx-heading-lit{text-shadow:0 0 42px rgba(255,205,160,.16);transition:text-shadow .9s ease}
+
+/* Lit cards: quiet gradient border + pointer flashlight (surface + nearest rim) */
+.sx-lit{position:relative;isolation:isolate;border-radius:16px;box-sizing:border-box}
+.sx-lit::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:-1;
+  background:linear-gradient(160deg,color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 4%,transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.sx-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:var(--sx-on,0);transition:opacity .25s ease;
+  background:radial-gradient(280px circle at var(--sx-x,50%) var(--sx-y,50%),rgba(255,196,140,.09),transparent 70%)}
+.sx-glow::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:radial-gradient(280px circle at var(--sx-x,50%) var(--sx-y,50%),rgba(255,140,70,.95),rgba(255,140,70,.3) 35%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.v13-about-detail.sx-lit,.v13-form.sx-lit{padding:30px 32px}
+.v13-contact-link.sx-lit{padding:30px 32px}
+.v13-contact-grid{gap:20px}
+@media (pointer:coarse),(forced-colors:active){.sx-glow{display:none}}
+
+/* Buttons & links: small, purposeful motion */
+.v13-primary{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,background-color .25s ease}
+.v13-primary:hover{transform:translateY(-2px)}
+.v13-primary:active{transform:translateY(0) scale(.98)}
+.v13-secondary b{display:inline-block;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.v13-secondary:hover b{transform:translate(3px,3px)}
+.v13-contact-link strong{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.8,.2,1)}
+.v13-contact-link:hover strong{background-size:100% 1px}
+
+/* First-visit intro */
+.sx-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--surface);pointer-events:none}
+.sx-intro-mark{width:min(34vw,300px);height:auto;overflow:visible;will-change:transform}
+.sx-intro-mark .sx-disc,.sx-story-mark .sx-disc{fill:#ff5a1f}
+.sx-intro-mark .sx-cap,.sx-intro-mark .sx-ring{fill:#f2efe8}
+.v13-page.is-lit .sx-intro-mark .sx-cap,.v13-page.is-lit .sx-intro-mark .sx-ring{fill:#1c221f}
+.sx-intro-word{position:absolute;top:calc(50% + min(17vw,150px) + 34px);font-family:"Geist Logo",sans-serif;font-weight:500;font-size:20px;letter-spacing:.32em;text-transform:uppercase;opacity:.55}
+.sx-intro-word span{color:#ff5a1f}
+
+/* Hero clutter (desktop + motion only; created by motion.js) */
+.sx-motion .v13-hero .v13-relief{opacity:.28}
+.sx-clutter{position:absolute;inset:0;z-index:4;pointer-events:none}
+.sx-w{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 12px/1 -apple-system,"Segoe UI",sans-serif;
+  padding:9px 13px;border-radius:9px;background:#2a302d;color:#cfd4d0;border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 28px rgba(0,0,0,.35);will-change:transform}
+.sx-w-ai{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:0}
+.sx-w-pill{border-radius:99px;background:#3b2f5c;color:#d9ccff}
+.sx-w-badge{border-radius:99px;background:#e11d48;color:#fff;padding:6px 9px;font-weight:700}
+.sx-w-toggle i{display:inline-block;width:26px;height:14px;margin-right:8px;vertical-align:-3px;border-radius:9px;background:#22c55e;position:relative}
+.sx-w-toggle i::after{content:"";position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff}
+.sx-w-meter b{display:block;margin-top:7px;height:4px;border-radius:3px;background:linear-gradient(90deg,#f59e0b 68%,rgba(255,255,255,.1) 0)}
+.sx-w-chart svg{display:block;width:110px;height:26px;margin-top:6px}.sx-w-chart path{fill:none;stroke:#38bdf8;stroke-width:2}
+.sx-w-select{background:#1f2937;color:#93c5fd}
+.sx-w-spin i{display:inline-block;width:11px;height:11px;margin-right:8px;vertical-align:-1px;border-radius:50%;border:2px solid #64748b;border-top-color:#e2e8f0;animation:sx-spin 1s linear infinite}
+@keyframes sx-spin{to{transform:rotate(360deg)}}
+.sx-w-chat{background:#0ea5e9;color:#fff;border-radius:14px 14px 14px 3px}
+.sx-w-stars{background:#422006;color:#fcd34d}
+.sx-w-tip{background:#fde047;color:#1c1917}
+.sx-w-cookie{background:#e7e5e4;color:#292524}
+.sx-cap1,.sx-cap2{position:absolute;left:73%;top:5%;transform:translateX(-50%);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--pop);white-space:nowrap}
+.sx-cap2{top:22%}
+.sx-core{position:absolute;left:57%;top:34%;display:flex;align-items:center;gap:28px}
+.sx-core-mark{width:140px;height:140px;filter:drop-shadow(0 18px 40px rgba(255,90,31,.25))}
+.sx-tool{width:320px;padding:18px 20px;border-radius:14px;background:color-mix(in srgb,var(--surface) 70%,#fff 6%);border:1px solid color-mix(in srgb,currentColor 14%,transparent);
+  box-shadow:0 24px 60px rgba(0,0,0,.25);font:400 14px/1.6 ui-monospace,"SF Mono",Menlo,monospace}
+.sx-prompt span{color:#ff5a1f;margin-right:6px}
+.sx-answer{margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 10%,transparent);font:400 14px/1.6 "Geist",-apple-system,sans-serif;opacity:.88}
+.sx-answer code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#ff8a5c}
+
+/* Behind the name: static by default, pinned scroll story with .is-pinned */
+.sx-story{position:relative;z-index:3}
+.sx-stage{box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:clamp(64px,7vw,96px) 64px;max-width:1312px;margin:0 auto}
+.sx-beat{margin:34px 0 0}
+.sx-beat h3{margin:16px 0 10px;color:var(--pop);font-size:12px;font-weight:650;letter-spacing:.18em;text-transform:uppercase}
+.sx-beat p{max-width:440px;margin:0;font-size:18px;line-height:1.6;opacity:.75}
+.sx-beat-word{display:block;font-family:"Geist",sans-serif;font-size:clamp(56px,7vw,112px);line-height:1;font-weight:400;letter-spacing:-.045em}
+.sx-ar{font-family:"Geeza Pro","Noto Naskh Arabic","Segoe UI",serif;letter-spacing:0;font-weight:400}
+.sx-story-visual{position:relative;display:grid;place-items:center}
+.sx-story-mark{position:relative;z-index:1;width:min(30vw,380px);height:auto;overflow:visible}
+.sx-story-mark .sx-cap,.sx-story-mark .sx-ring{fill:var(--surface)}
+.sx-motion .sx-story.is-pinned .sx-story-mark .sx-cap,.sx-motion .sx-story.is-pinned .sx-story-mark .sx-ring{fill:#f2efe8}
+.v13-page.is-lit .sx-story.is-pinned .sx-story-mark .sx-cap,.v13-page.is-lit .sx-story.is-pinned .sx-story-mark .sx-ring{fill:#1c221f}
+.sx-halo{position:absolute;width:min(46vw,580px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,90,31,.28),rgba(255,90,31,0) 62%);filter:blur(10px);opacity:.6}
+.sx-story.is-pinned .sx-stage{height:100vh;padding-block:0}
+.sx-story.is-pinned .sx-story-copy{position:relative;min-height:360px}
+.sx-story.is-pinned .sx-beat{position:absolute;top:44px;left:0;right:0;margin:0}
+.sx-story.is-pinned .sx-halo{opacity:0}
+@media (max-width:899px){.sx-stage{grid-template-columns:1fr;padding:80px 34px}.sx-story-mark{width:min(60vw,260px)}}
+
+/* Principles */
+.sx-principle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sx-principle{padding:34px 32px 38px}
+.sx-num{display:block;margin-bottom:46px;color:var(--pop);font-size:12px;letter-spacing:.14em}
+.sx-principle h3{margin:0 0 14px;font-size:22px;font-weight:450;letter-spacing:-.025em}
+.sx-principle p{margin:0;font-size:15px;line-height:1.7;opacity:.68}
+@media (max-width:980px){.sx-principle-grid{grid-template-columns:1fr}}
+
+/* Footer wordmark */
+.sx-footmark{position:relative;z-index:3;overflow:hidden;padding:40px 64px 0;color:color-mix(in srgb,currentColor 11%,transparent)}
+.sx-footmark-svg{display:block;width:min(1180px,100%);height:auto;margin:0 auto}
+@media (max-width:760px){.sx-footmark{padding:30px 24px 0}}
+.v13-site-header{transition:background-color .4s ease,backdrop-filter .4s ease,box-shadow .4s ease}
+.v13-site-header.is-scrolled{background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 1px 0 color-mix(in srgb,currentColor 7%,transparent)}
+.sx-footmark-svg path[fill="#ff5a1f"]{opacity:.4}

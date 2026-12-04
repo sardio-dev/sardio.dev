@@ -206,8 +206,10 @@
     lastTime = time;
     if (!dragging) {
       phase += delta * .00018;
-      const target = swingCenter + Math.sin(phase) * swingAmplitude;
-      angle += (target - angle) * .035;
+      // motion.js may aim the lamp (pointer / scroll); otherwise it swings on its own.
+      const aim = window.SardioLamp?.aim;
+      const target = aim != null ? clamp(aim, swingMin, swingMax) : swingCenter + Math.sin(phase) * swingAmplitude;
+      angle += (target - angle) * (aim != null ? .075 : .035);
       pull += (0 - pull) * .08;
     }
     syncRigToLamp();
@@ -275,6 +277,12 @@
   const status = document.getElementById('waitlistStatus');
   const year = document.getElementById('v13Year');
   if (year) year.textContent = String(new Date().getFullYear());
+
+  // Header gets a soft backdrop once content scrolls underneath it.
+  const header = document.querySelector('.v13-site-header');
+  const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', syncHeader, {passive: true});
+  syncHeader();
 
   function setActiveSection(id) {
     navLinks.forEach((link) => {
