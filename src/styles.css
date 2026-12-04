@@ -552,3 +552,31 @@ body{overflow-x:clip}
   .v13-hero{min-height:0!important;height:auto!important;padding-bottom:56px!important}
   .v13-hero .v13-copy{position:relative!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important;padding-top:0!important}
 }
+
+/* ===== Phones: compact sections, no long stacked lists ===== */
+@media (max-width:760px){
+  /* Footer: one compact block */
+  .sx-footer{padding:34px 22px 24px}
+  .sx-footer-top{grid-template-columns:1fr 1fr;gap:20px 18px}
+  .sx-footer-brand{grid-column:1/-1}
+  .sx-footer-lockup{height:24px}
+  .sx-footer-brand p{margin:10px 0 0;max-width:300px;font-size:12.5px;line-height:1.55}
+  .sx-footer-col h3{margin:0 0 6px;font-size:9.5px;letter-spacing:.16em}
+  .sx-footer-col a{font-size:13px;padding:5px 0!important;margin:0}
+  .sx-footer-top>:nth-child(3){grid-column:1/-1;order:5;display:flex;flex-wrap:wrap;column-gap:18px;align-items:baseline}
+  .sx-footer-top>:nth-child(3) h3{flex-basis:100%}
+  .sx-footer-bottom{margin-top:20px;padding-top:14px;flex-direction:row;flex-wrap:wrap;gap:4px 14px;font-size:11px}
+
+  /* Principles: number sits on the title row, tighter copy */
+  .sx-principle-grid{gap:12px}
+  .sx-principle{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:18px 18px 20px}
+  .sx-principle .sx-num{margin:0;font-size:10.5px;padding:3px 8px}
+  .sx-principle h3{margin:0;font-size:17px}
+  .sx-principle p{grid-column:1/-1;margin-top:10px;font-size:14px;line-height:1.6}
+
+  /* Contact: two compact rows instead of tall cards */
+  .v13-contact-grid{gap:10px}
+  .v13-contact-link.sx-lit{padding:16px 18px}
+  .v13-contact-link small{margin-bottom:6px;font-size:10px}
+  .v13-contact-link strong{font-size:20px}
+}
