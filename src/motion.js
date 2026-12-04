@@ -140,7 +140,7 @@
       <div class="sx-core">
         <svg class="sx-core-mark" viewBox="16 16 224 224"><path fill="#ff5a1f" d="${markPath}"/></svg>
         <div class="sx-tool"><div class="sx-prompt"><span>›</span> summarise my lease</div>
-          <div class="sx-answer">Rent rises 3% on 1 March <code>§4.2</code>. Notice period is three months <code>§9</code>.<br>No pet clause found, so I won't guess.</div></div>
+          <div class="sx-answer">Rent rises 3% on 1 March <code>§4.2</code>. Notice period is three months <code>§9</code>.<br>No pet clause found, so I won't guess.</div><div class="sx-verified">✓ Every answer cited from your document</div></div>
       </div>`;
     hero.append(layer);
     const widgets = [...layer.querySelectorAll('.sx-w')];

@@ -450,3 +450,35 @@ body{overflow-x:clip}
 /* One painter for the surface: html/body draw colour + grid across the whole viewport; the 1440px
    page box stays transparent, so there is no box edge to see on wide screens in either theme. */
 .v13-browser,.v13-page,.v13-page.is-lit{background-color:transparent!important;background-image:none!important}
+
+/* ===== Palette: Ember glow (A) + Jade trust accent (B) =====
+   Orange = the brand, now lit from inside. Jade = trust: privacy, verified sources, focus, success.
+   Contrast: button text >= 4.5:1 (ember body under the label), jade text >= 4.5:1 in both themes. */
+.v13-page{--sx-jade:#2ad4b4;--sx-ember-1:#b23c0c;--sx-ember-2:#c8480f;--sx-amber:255,176,92}
+.v13-page.is-lit{--sx-jade:#0a7d69}
+
+/* Ember button: deep body under the label, amber sheen on top, warm glow around */
+.v13-primary{position:relative;isolation:isolate;overflow:hidden;color:#fff;border:0;
+  background:linear-gradient(120deg,var(--sx-ember-1),var(--sx-ember-2) 60%,#d0521a)!important;
+  box-shadow:0 10px 28px rgba(var(--sx-amber),.28),0 2px 6px rgba(120,30,0,.25),inset 0 1px 0 rgba(255,214,160,.55),inset 0 -1px 0 rgba(90,20,0,.35)!important}
+.v13-primary::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(var(--sx-amber),.38),rgba(var(--sx-amber),0) 46%),radial-gradient(120% 140% at 85% -20%,rgba(255,200,120,.45),transparent 55%);
+  opacity:.9;transition:opacity .45s var(--sx-ease),transform .6s var(--sx-ease)}
+.v13-primary:hover{box-shadow:0 16px 40px rgba(var(--sx-amber),.42),0 2px 8px rgba(120,30,0,.25),inset 0 1px 0 rgba(255,224,176,.7),inset 0 -1px 0 rgba(90,20,0,.35)!important}
+.v13-primary:hover::before{opacity:1;transform:translateY(-6%)}
+.v13-page.is-lit .v13-primary{box-shadow:0 10px 24px rgba(220,100,30,.26),0 2px 6px rgba(120,30,0,.18),inset 0 1px 0 rgba(255,214,160,.55)!important}
+
+/* Ember serif accents (A): richer amber in dark; light theme keeps every stop >= 3:1 on paper */
+.sx-glint,.sx-serif:not(:has(.sx-glint)){--sx-g1:#ff5a1f;--sx-g2:#ff8a35;--sx-g3:#ffb455;--sx-g4:#ff7a2e}
+.v13-page.is-lit .sx-glint,.v13-page.is-lit .sx-serif:not(:has(.sx-glint)){--sx-g1:#b23c0c;--sx-g2:#d0521a;--sx-g3:#c4460f;--sx-g4:#a8370b}
+
+/* Jade = trust (B) */
+:focus-visible{outline:2px solid var(--sx-jade)!important;outline-offset:3px}
+.v13-field input:focus,.v13-field select:focus{border-color:var(--sx-jade)!important}
+.v13-form-status{color:var(--sx-jade)}
+.v13-form-status[data-state="error"]{color:var(--pop-text,#ff8a57)}
+.sx-trust{color:var(--sx-jade)}
+.sx-num{color:var(--sx-jade)}
+.sx-answer code{color:var(--sx-jade)!important}
+.sx-verified{margin-top:12px;font:500 11.5px/1.4 "Geist",sans-serif;letter-spacing:.02em;color:var(--sx-jade)}
+.v13-field input:focus-visible{outline:none!important;box-shadow:0 1px 0 0 var(--sx-jade)}

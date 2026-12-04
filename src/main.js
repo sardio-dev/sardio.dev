@@ -329,6 +329,7 @@
     event.preventDefault();
     if (!form || !status) return;
     if (!form.checkValidity()) {
+      status.dataset.state = 'error';
       status.textContent = 'Please enter a valid email address.';
       form.reportValidity();
       return;
@@ -336,11 +337,13 @@
     const email = document.getElementById('waitlistEmail')?.value.trim();
     // A filled honeypot means a bot: report success without storing anything.
     if (form.elements.company?.value) {
+      status.dataset.state = 'ok';
       status.textContent = WAITLIST_SUCCESS;
       return;
     }
     const button = form.querySelector('button[type="submit"]');
     if (button) button.disabled = true;
+    status.dataset.state = 'pending';
     status.textContent = 'Adding you to the list…';
     // Google Forms sends no CORS headers, so the response is opaque: a resolved
     // request means it was delivered, and only a network failure rejects.
@@ -350,8 +353,10 @@
       body: new URLSearchParams({[WAITLIST_EMAIL_FIELD]: email}),
     }).then(() => {
       form.reset();
+      status.dataset.state = 'ok';
       status.textContent = WAITLIST_SUCCESS;
     }).catch(() => {
+      status.dataset.state = 'error';
       status.innerHTML = 'That did not go through. Please try again, or email <a href="mailto:hello@sardio.dev?subject=SardIO%20early%20access">hello@sardio.dev</a>.';
     }).finally(() => {
       if (button) button.disabled = false;
