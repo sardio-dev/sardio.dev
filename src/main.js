@@ -118,8 +118,10 @@
   const updateBeamGlyphLighting = (lightX, lightY, cssAxisX, cssAxisY, sceneAxisX, sceneAxisY, coneEdge, scaleX, scaleY, isLit) => {
     const pageRect = hero.getBoundingClientRect();
     const beamRotation = computeBeamRotation(cssAxisX, cssAxisY);
-    beamTextTargets.forEach(({node, response}) => {
-      const rect = node.getBoundingClientRect();
+    // Read every rect first, then write: interleaving reads and writes forces a style recalc per node.
+    const rects = beamTextTargets.map(({node}) => node.getBoundingClientRect());
+    beamTextTargets.forEach(({node, response}, index) => {
+      const rect = rects[index];
       const domLeft = rect.left - pageRect.left;
       const domTop = rect.top - pageRect.top;
       const left = domLeft * scaleX;
@@ -132,19 +134,30 @@
       const angularStrength = computeRectConeStrength(left, top, width, height, lightX, lightY, sceneAxisX, sceneAxisY, coneEdge);
       const exposure = isLit ? 0 : angularStrength * computeTextReach(distance) * response;
       const shadow = projectTextShadow(centerX, centerY, lightX, lightY, exposure);
-      node.style.setProperty('--beam-origin-x', `${(lightX / scaleX - domLeft).toFixed(2)}px`);
-      node.style.setProperty('--beam-origin-y', `${(lightY / scaleY - domTop).toFixed(2)}px`);
-      node.style.setProperty('--beam-rotation', `${beamRotation.toFixed(2)}deg`);
-      node.style.setProperty('--beam-overlay-opacity', Math.min(1, exposure * 1.4).toFixed(3));
-      node.style.setProperty('--beam-shadow-x', `${(shadow.x / scaleX).toFixed(2)}px`);
-      node.style.setProperty('--beam-shadow-y', `${(shadow.y / scaleY).toFixed(2)}px`);
-      node.style.setProperty('--beam-shadow-alpha', Math.min(.92, .58 + exposure * .36).toFixed(3));
+      const values = [
+        `${(lightX / scaleX - domLeft).toFixed(1)}px`, `${(lightY / scaleY - domTop).toFixed(1)}px`, `${beamRotation.toFixed(1)}deg`,
+        Math.min(1, exposure * 1.4).toFixed(2), `${(shadow.x / scaleX).toFixed(1)}px`, `${(shadow.y / scaleY).toFixed(1)}px`,
+        Math.min(.92, .58 + exposure * .36).toFixed(2)];
+      const key = values.join('|');
+      if (node.__beamKey === key) return;      // unchanged: skip the repaint
+      node.__beamKey = key;
+      ['--beam-origin-x', '--beam-origin-y', '--beam-rotation', '--beam-overlay-opacity', '--beam-shadow-x', '--beam-shadow-y', '--beam-shadow-alpha']
+        .forEach((prop, i) => node.style.setProperty(prop, values[i]));
     });
   };
 
+  let lastReliefKey = '';
+  const setStyle = (node, prop, value) => { const cache = node.__s || (node.__s = {}); if (cache[prop] !== value) { cache[prop] = value; node.style[prop] = value; } };
+  const setAttr = (node, name, value) => { const cache = node.__a || (node.__a = {}); if (cache[name] !== value) { cache[name] = value; node.setAttribute(name, value); } };
   const updateReliefLighting = () => {
     const lampRect = lamp.getBoundingClientRect();
     const reliefRect = relief.getBoundingClientRect();
+    // Nothing to light when the relief is off screen; nothing to redo when lamp, relief and theme are unchanged.
+    if (reliefRect.bottom < -40 || reliefRect.top > window.innerHeight + 40) return;
+    const reliefKey = [angle.toFixed(2), lampRect.left | 0, lampRect.top | 0, reliefRect.left | 0, reliefRect.top | 0, reliefRect.width | 0, page.classList.contains('is-lit')].join('|');
+    if (reliefKey === lastReliefKey) return;
+    lastReliefKey = reliefKey;
+    const pageRect = page.getBoundingClientRect();
     const scaleX = 1440 / reliefRect.width;
     const scaleY = 690 / reliefRect.height;
     const radians = angle * Math.PI / 180;
@@ -163,29 +176,29 @@
       const blur = .8 + height * .16 + coneStrength * (isLit ? 2.4 : 1.3);
       const shadowOpacity = computeShadowOpacity(height, distance) * (isLit ? (.32 + coneStrength * .48) : (.45 + coneStrength * .55));
 
-      shadow.setAttribute('transform', `translate(${projected.x.toFixed(2)} ${projected.y.toFixed(2)})`);
-      shadow.style.filter = `blur(${blur.toFixed(2)}px)`;
-      shadow.style.opacity = shadowOpacity.toFixed(2);
-      warmth.style.opacity = (coneStrength * (isLit ? .18 : .13) * (height / 16)).toFixed(3);
+      // Quantised + cached: re-rasterising 44 blur filters every frame was the main source of stutter.
+      setAttr(shadow, 'transform', `translate(${projected.x.toFixed(1)} ${projected.y.toFixed(1)})`);
+      setStyle(shadow, 'filter', `blur(${(Math.round(blur * 4) / 4).toFixed(2)}px)`);
+      setStyle(shadow, 'opacity', shadowOpacity.toFixed(2));
+      setStyle(warmth, 'opacity', (coneStrength * (isLit ? .18 : .13) * (height / 16)).toFixed(2));
 
       const towardX = lightX - centerX;
       const towardY = lightY - centerY;
       if (Math.abs(towardX) > Math.abs(towardY)) {
         const edgeX = towardX > 0 ? x + reliefConfig.cell - 2 : x + 2;
-        highlight.setAttribute('x1', edgeX);
-        highlight.setAttribute('y1', y + 2);
-        highlight.setAttribute('x2', edgeX);
-        highlight.setAttribute('y2', y + reliefConfig.cell - 2);
+        setAttr(highlight, 'x1', edgeX);
+        setAttr(highlight, 'y1', y + 2);
+        setAttr(highlight, 'x2', edgeX);
+        setAttr(highlight, 'y2', y + reliefConfig.cell - 2);
       } else {
         const edgeY = towardY > 0 ? y + reliefConfig.cell - 2 : y + 2;
-        highlight.setAttribute('x1', x + 2);
-        highlight.setAttribute('y1', edgeY);
-        highlight.setAttribute('x2', x + reliefConfig.cell - 2);
-        highlight.setAttribute('y2', edgeY);
+        setAttr(highlight, 'x1', x + 2);
+        setAttr(highlight, 'y1', edgeY);
+        setAttr(highlight, 'x2', x + reliefConfig.cell - 2);
+        setAttr(highlight, 'y2', edgeY);
       }
-      highlight.style.opacity = (coneStrength * (isLit ? .7 : .34) + .08).toFixed(2);
+      setStyle(highlight, 'opacity', (coneStrength * (isLit ? .7 : .34) + .08).toFixed(2));
     });
-    const pageRect = page.getBoundingClientRect();
     const textLightX = lampRect.left + lampRect.width / 2 - pageRect.left;
     const textLightY = lampRect.top + lampRect.height / 2 - pageRect.top;
     updateBeamGlyphLighting(textLightX, textLightY, cssAxisX, cssAxisY, cssAxisX, cssAxisY, coneEdge, 1, 1, isLit);
@@ -193,12 +206,12 @@
 
   function syncRigToLamp() {
     const rect = lamp.getBoundingClientRect();
-    rig.style.left = `${rect.left + rect.width / 2 - 100}px`;
-    rig.style.top = `${rect.top + rect.height / 2}px`;
-    rig.style.right = 'auto';
-    veil.style.setProperty('--veil-x', `${rect.left + rect.width / 2}px`);
-    veil.style.setProperty('--veil-y', `${rect.top + rect.height / 2}px`);
-    veil.style.setProperty('--veil-angle', `${angle}deg`);
+    // Only write what changed: rewriting left/top every frame invalidated layout for the whole page.
+    setStyle(rig, 'left', `${(rect.left + rect.width / 2 - 100).toFixed(1)}px`);
+    setStyle(rig, 'top', `${(rect.top + rect.height / 2).toFixed(1)}px`);
+    setStyle(rig, 'right', 'auto');
+    const vx = `${(rect.left + rect.width / 2).toFixed(1)}px`, vy = `${(rect.top + rect.height / 2).toFixed(1)}px`, va = `${angle.toFixed(2)}deg`;
+    if (veil.__v !== vx + vy + va) { veil.__v = vx + vy + va; veil.style.setProperty('--veil-x', vx); veil.style.setProperty('--veil-y', vy); veil.style.setProperty('--veil-angle', va); }
   }
 
   const render = (time) => {
@@ -206,15 +219,18 @@
     lastTime = time;
     if (!dragging) {
       phase += delta * .00018;
-      const target = swingCenter + Math.sin(phase) * swingAmplitude;
-      angle += (target - angle) * .035;
+      // motion.js may aim the lamp (pointer / scroll); otherwise it swings on its own.
+      const aim = window.SardioLamp?.aim;
+      const target = aim != null ? clamp(aim, swingMin, swingMax) : swingCenter + Math.sin(phase) * swingAmplitude;
+      angle += (target - angle) * (aim != null ? .075 : .035);
       pull += (0 - pull) * .08;
     }
     syncRigToLamp();
-    rig.style.transform = `rotate(${angle}deg)`;
-    const shadowX = clamp(-angle * .62, -28, 28);
-    page.style.setProperty('--shadow-x', `${shadowX}px`);
-    page.style.setProperty('--shadow-wide', `${shadowX * 1.7}px`);
+    setStyle(rig, 'transform', `rotate(${angle.toFixed(2)}deg)`);
+    // Expose the live beam angle so motion.js can light text where the beam actually falls.
+    (window.SardioLamp = window.SardioLamp || { aim: null }).angle = angle;
+    const shadowX = clamp(-angle * .62, -28, 28).toFixed(1);
+    if (page.__sx !== shadowX) { page.__sx = shadowX; page.style.setProperty('--shadow-x', `${shadowX}px`); page.style.setProperty('--shadow-wide', `${(shadowX * 1.7).toFixed(1)}px`); }
     updateReliefLighting();
     requestAnimationFrame(render);
   };
@@ -276,6 +292,12 @@
   const year = document.getElementById('v13Year');
   if (year) year.textContent = String(new Date().getFullYear());
 
+  // Header gets a soft backdrop once content scrolls underneath it.
+  const header = document.querySelector('.v13-site-header');
+  const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', syncHeader, {passive: true});
+  syncHeader();
+
   function setActiveSection(id) {
     navLinks.forEach((link) => {
       if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'page');
@@ -319,6 +341,7 @@
     event.preventDefault();
     if (!form || !status) return;
     if (!form.checkValidity()) {
+      status.dataset.state = 'error';
       status.textContent = 'Please enter a valid email address.';
       form.reportValidity();
       return;
@@ -326,11 +349,13 @@
     const email = document.getElementById('waitlistEmail')?.value.trim();
     // A filled honeypot means a bot: report success without storing anything.
     if (form.elements.company?.value) {
+      status.dataset.state = 'ok';
       status.textContent = WAITLIST_SUCCESS;
       return;
     }
     const button = form.querySelector('button[type="submit"]');
     if (button) button.disabled = true;
+    status.dataset.state = 'pending';
     status.textContent = 'Adding you to the list…';
     // Google Forms sends no CORS headers, so the response is opaque: a resolved
     // request means it was delivered, and only a network failure rejects.
@@ -340,8 +365,10 @@
       body: new URLSearchParams({[WAITLIST_EMAIL_FIELD]: email}),
     }).then(() => {
       form.reset();
+      status.dataset.state = 'ok';
       status.textContent = WAITLIST_SUCCESS;
     }).catch(() => {
+      status.dataset.state = 'error';
       status.innerHTML = 'That did not go through. Please try again, or email <a href="mailto:hello@sardio.dev?subject=SardIO%20early%20access">hello@sardio.dev</a>.';
     }).finally(() => {
       if (button) button.disabled = false;

@@ -252,6 +252,250 @@ body:has(.v13-page.is-lit){background:#f7f4ee}
 
 /* Logo lockup (sardio-logo kit): "sard" in Geist Medium, tracking -1%, followed by the Linked IO disc,
    which stands in for the letters "IO". Disc diameter = height of the "d" plus overshoot; gap = .05em. */
-@font-face{font-family:"Geist Logo";src:url("geist-logo-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Logo";src:url("geist-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("geist-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 .v13-logo-wordmark{font-family:"Geist Logo","Segoe UI",Arial,sans-serif;font-weight:500;letter-spacing:-.01em}
 .v13-logo-io{display:block;flex:none;width:.7233em;height:.7233em;margin:0 0 -.0133em .05em}
+
+/* ==========================================================================
+   2026-12 refresh: Geist type, motion layer (motion.js), name story, principles,
+   lit cards, footer wordmark. Static layouts are the default; .sx-motion and
+   .is-pinned add the motion-only states, so no-JS and reduced-motion read cleanly.
+   ========================================================================== */
+.v13-page{font-family:"Geist",-apple-system,"Segoe UI",Arial,sans-serif}
+.v13-title{font-weight:380;letter-spacing:-.052em}
+.v13-section h2,.v13-quote{font-weight:360;letter-spacing:-.048em}
+.v13-body,.v13-lead,.v13-about-intro p{letter-spacing:-.005em}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:clip}
+
+/* Lamp: the heading the beam rests on */
+.sx-heading-lit{text-shadow:0 0 42px rgba(255,205,160,.16);transition:text-shadow .9s ease}
+
+/* Lit cards: quiet gradient border + pointer flashlight (surface + nearest rim) */
+.sx-lit{position:relative;isolation:isolate;border-radius:16px;box-sizing:border-box}
+.sx-lit::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:-1;
+  background:linear-gradient(160deg,color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 4%,transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.sx-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:var(--sx-on,0);transition:opacity .25s ease;
+  background:radial-gradient(280px circle at var(--sx-x,50%) var(--sx-y,50%),rgba(255,196,140,.09),transparent 70%)}
+.sx-glow::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:radial-gradient(280px circle at var(--sx-x,50%) var(--sx-y,50%),rgba(255,140,70,.95),rgba(255,140,70,.3) 35%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.v13-about-detail.sx-lit,.v13-form.sx-lit{padding:30px 32px}
+.v13-contact-link.sx-lit{padding:30px 32px}
+.v13-contact-grid{gap:20px}
+@media (pointer:coarse),(forced-colors:active){.sx-glow{display:none}}
+
+/* Buttons & links: small, purposeful motion */
+.v13-primary{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,background-color .25s ease}
+.v13-primary:hover{transform:translateY(-2px)}
+.v13-primary:active{transform:translateY(0) scale(.98)}
+.v13-secondary b{display:inline-block;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.v13-secondary:hover b{transform:translate(3px,3px)}
+.v13-contact-link strong{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.8,.2,1)}
+.v13-contact-link:hover strong{background-size:100% 1px}
+
+/* First-visit intro */
+.sx-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--surface);pointer-events:none}
+.sx-intro-mark{width:min(34vw,300px);height:auto;overflow:visible;will-change:transform}
+.sx-intro-mark .sx-disc,.sx-story-mark .sx-disc{fill:#ff5a1f}
+.sx-intro-mark .sx-cap,.sx-intro-mark .sx-ring{fill:#f2efe8}
+.v13-page.is-lit .sx-intro-mark .sx-cap,.v13-page.is-lit .sx-intro-mark .sx-ring{fill:#1c221f}
+.sx-intro-word{position:absolute;top:calc(50% + min(17vw,150px) + 34px);font-family:"Geist Logo",sans-serif;font-weight:500;font-size:20px;letter-spacing:.32em;text-transform:uppercase;opacity:.55}
+.sx-intro-word{display:flex;overflow:hidden}.sx-intro-word>*{display:inline-block}.sx-intro-word b{color:#ff5a1f;font-weight:inherit}
+
+/* Hero clutter (desktop + motion only; created by motion.js) */
+.sx-motion .v13-hero .v13-relief{opacity:.28}
+.sx-clutter{position:absolute;inset:0;z-index:4;pointer-events:none}
+.sx-w{position:absolute;transform:translate(-50%,-50%);will-change:transform,opacity,filter}
+.sx-w-in{display:block;white-space:nowrap;font:500 12px/1 "Geist",-apple-system,sans-serif;letter-spacing:-.005em;
+  padding:9px 13px;border-radius:9px;background:color-mix(in srgb,var(--surface) 86%,currentColor 9%);color:color-mix(in srgb,currentColor 78%,transparent);
+  border:1px solid color-mix(in srgb,currentColor 12%,transparent);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.sx-w-pill,.sx-w-badge{border-radius:99px}
+.sx-w-badge{padding:6px 9px;font-weight:650}
+.sx-w-ai{border-color:color-mix(in srgb,#ff5a1f 45%,transparent);color:color-mix(in srgb,#ff5a1f 80%,currentColor)}
+.sx-w-toggle i{display:inline-block;width:26px;height:14px;margin-right:8px;vertical-align:-3px;border-radius:9px;background:color-mix(in srgb,#ff5a1f 70%,transparent);position:relative}
+.sx-w-toggle i::after{content:"";position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--surface)}
+.sx-w-meter b{display:block;margin-top:7px;height:4px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,#ff5a1f 75%,transparent) 68%,color-mix(in srgb,currentColor 12%,transparent) 0)}
+.sx-w-chart svg{display:block;width:110px;height:26px;margin-top:6px}.sx-w-chart path{fill:none;stroke:currentColor;stroke-width:2;opacity:.6}
+.sx-w-spin i{display:inline-block;width:11px;height:11px;margin-right:8px;vertical-align:-1px;border-radius:50%;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;animation:sx-spin 1s linear infinite}
+@keyframes sx-spin{to{transform:rotate(360deg)}}
+.sx-w-chat{border-radius:14px 14px 14px 3px;font-style:italic}
+.sx-w-tip{border-style:dashed}
+.sx-cap1,.sx-cap2{position:absolute;left:73%;top:5%;transform:translateX(-50%);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--pop);white-space:nowrap}
+.sx-cap2{top:22%}
+.sx-core{position:absolute;left:57%;top:34%;display:flex;align-items:center;gap:28px}
+.sx-core-mark{width:140px;height:140px;filter:drop-shadow(0 18px 40px rgba(255,90,31,.25))}
+.sx-tool{width:320px;padding:18px 20px;border-radius:14px;background:color-mix(in srgb,var(--surface) 70%,#fff 6%);border:1px solid color-mix(in srgb,currentColor 14%,transparent);
+  box-shadow:0 24px 60px rgba(0,0,0,.25);font:400 14px/1.6 ui-monospace,"SF Mono",Menlo,monospace}
+.sx-prompt span{color:#ff5a1f;margin-right:6px}
+.sx-answer{margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 10%,transparent);font:400 14px/1.6 "Geist",-apple-system,sans-serif;opacity:.88}
+.sx-answer code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#ff8a5c}
+
+/* Behind the name: static by default, pinned scroll story with .is-pinned */
+.sx-story{position:relative;z-index:3}
+.sx-stage{box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:clamp(64px,7vw,96px) 64px;max-width:1312px;margin:0 auto}
+.sx-beat{margin:34px 0 0}
+.sx-beat h3{margin:16px 0 10px;color:var(--pop);font-size:12px;font-weight:650;letter-spacing:.18em;text-transform:uppercase}
+.sx-beat p{max-width:440px;margin:0;font-size:18px;line-height:1.6;opacity:.75}
+.sx-beat-word{display:block;font-family:"Geist",sans-serif;font-size:clamp(56px,7vw,112px);line-height:1;font-weight:400;letter-spacing:-.045em}
+.sx-ar{font-family:"Alexandria Sard","Geeza Pro",sans-serif;letter-spacing:0;font-weight:500;font-size:clamp(52px,6.4vw,104px)}
+.sx-story-visual{position:relative;display:grid;place-items:center}
+.sx-story-mark{position:relative;z-index:1;width:min(30vw,380px);height:auto;overflow:visible}
+.sx-story-mark .sx-cap,.sx-story-mark .sx-ring{fill:#f2efe8}
+.v13-page.is-lit .sx-story-mark .sx-cap,.v13-page.is-lit .sx-story-mark .sx-ring{fill:#1c221f}
+.sx-cut{fill:var(--surface)}
+.sx-halo{position:absolute;width:min(46vw,580px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,90,31,.28),rgba(255,90,31,0) 62%);filter:blur(10px);opacity:.6}
+.sx-story.is-pinned .sx-stage{height:100vh;padding-block:0}
+.sx-story.is-pinned .sx-story-copy{position:relative;min-height:360px}
+.sx-story.is-pinned .sx-beat{position:absolute;top:44px;left:0;right:0;margin:0}
+.sx-story.is-pinned .sx-halo{opacity:0}
+@media (max-width:899px){.sx-stage{grid-template-columns:1fr;padding:80px 34px}.sx-story-mark{width:min(60vw,260px)}}
+
+/* Principles */
+.sx-principle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sx-principle{padding:34px 32px 38px}
+.sx-num{display:block;margin-bottom:46px;color:var(--pop);font-size:12px;letter-spacing:.14em}
+.sx-principle h3{margin:0 0 14px;font-size:22px;font-weight:450;letter-spacing:-.025em}
+.sx-principle p{margin:0;font-size:15px;line-height:1.7;opacity:.68}
+@media (max-width:980px){.sx-principle-grid{grid-template-columns:1fr}}
+
+/* Footer wordmark */
+
+/* Display serif accents: one italic phrase per title */
+@font-face{font-family:"Instrument Serif";src:url("instrument-serif-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Alexandria Sard";src:url("alexandria-sard.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+.sx-serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.012em;color:var(--pop)}
+.v13-title .sx-serif{font-size:1.16em;line-height:.9;padding-right:.04em}
+.v13-section h2 .sx-serif{font-size:1.08em}
+
+/* Header: no box. Content fades out softly under the floating logo and nav. */
+.v13-site-header::before{content:"";position:absolute;inset:0 0 -36px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s ease;
+  background:linear-gradient(to bottom,var(--surface) 0%,color-mix(in srgb,var(--surface) 82%,transparent) 55%,transparent 100%)}
+.v13-site-header.is-scrolled::before{opacity:1}
+
+/* Footer */
+.sx-footer{position:relative;z-index:3;margin-top:clamp(40px,6vw,80px);padding:64px 64px 44px;border-top:1px solid color-mix(in srgb,currentColor 9%,transparent)}
+.sx-footer-top{max-width:1312px;margin:0 auto;display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:48px}
+.sx-footer-logo{display:inline-block;color:inherit}
+.sx-footer-lockup{display:block;height:34px;width:auto}
+.sx-footer-brand p{max-width:330px;margin:20px 0 0;font-size:14px;line-height:1.7;opacity:.62}
+.sx-footer-col h3{margin:4px 0 18px;color:var(--pop);font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+.sx-footer-col a{display:block;width:fit-content;margin:0 0 11px;color:inherit;text-decoration:none;font-size:14px;opacity:.72;transition:opacity .2s ease,color .2s ease}
+.sx-footer-col a:hover,.sx-footer-col a:focus-visible{opacity:1;color:var(--pop)}
+.sx-footer-bottom{max-width:1312px;margin:56px auto 0;padding-top:24px;display:flex;justify-content:space-between;gap:20px;font-size:12px;opacity:.55;
+  border-top:1px solid color-mix(in srgb,currentColor 7%,transparent)}
+@media (max-width:900px){.sx-footer{padding:52px 34px 36px}.sx-footer-top{grid-template-columns:1fr 1fr;gap:36px}.sx-footer-brand{grid-column:1/-1}}
+@media (max-width:520px){.sx-footer-top{grid-template-columns:1fr}.sx-footer-bottom{flex-direction:column}}
+
+/* Motion pre-states (set by the inline <head> script; motion.js takes over) */
+.sx-cover{display:none}
+.sx-intro-pending .sx-cover{display:block;position:fixed;inset:0;z-index:250;background:var(--surface)}
+.sx-js #heroTitle>span,.sx-js .v13-kicker,.sx-js .v13-body,.sx-js .v13-product-teaser,.sx-js .v13-actions>*,.sx-js .v13-menu,.sx-js .v13-theme-toggle{opacity:0}
+
+/* One easing family for interface transitions: quick to respond, long gentle settle */
+:root{--sx-ease:cubic-bezier(.16,1,.3,1);--sx-ease-in:cubic-bezier(.55,0,1,.45)}
+.v13-primary{transition:transform .45s var(--sx-ease),box-shadow .45s var(--sx-ease),background-color .3s var(--sx-ease)}
+.v13-primary:hover{transform:translateY(-2px)}
+.v13-primary:active{transform:translateY(0) scale(.985);transition-duration:.12s}
+.v13-secondary b{transition:transform .45s var(--sx-ease)}
+.v13-contact-link strong{transition:background-size .7s var(--sx-ease)}
+.sx-footer-col a{transition:opacity .3s var(--sx-ease),color .3s var(--sx-ease)}
+.v13-menu a{transition:opacity .3s var(--sx-ease),color .3s var(--sx-ease)}
+.sx-glow{transition:opacity .45s var(--sx-ease)}
+.v13-site-header::before{transition:opacity .7s var(--sx-ease)}
+.sx-heading-lit{transition:text-shadow 1.2s var(--sx-ease)}
+@media (prefers-reduced-motion:reduce){.v13-primary,.v13-secondary b,.v13-contact-link strong,.sx-footer-col a,.sx-glow,.v13-site-header::before{transition:none!important}}
+.sx-principle-grid{grid-template-columns:repeat(4,1fr)}
+.sx-principle h3{font-size:20px}
+@media (max-width:1180px){.sx-principle-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.sx-principle-grid{grid-template-columns:1fr}}
+
+/* Wide screens: the page box is 1440px, but surface + grid + lighting must read as one continuous
+   field. Paint the identical background on html/body (same fixed anchor, so the grid lines up
+   exactly at the box edge) and let edge-bound layers bleed to the viewport. */
+html,body{background-color:#1c221f;background-size:8px 8px,8px 8px,6px 6px;background-attachment:fixed;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.01) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.01) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.02) .5px,transparent .8px);
+  transition:background-color 1s cubic-bezier(.2,.8,.2,1)}
+html:has(.v13-page.is-lit),body:has(.v13-page.is-lit){background-color:#f7f4ee;background-size:8px 8px,8px 8px,6px 6px;background-attachment:fixed;
+  background-image:linear-gradient(90deg,rgba(70,65,54,.024) 1px,transparent 1px),linear-gradient(rgba(70,65,54,.024) 1px,transparent 1px),radial-gradient(rgba(85,74,53,.035) .5px,transparent .8px)}
+body{overflow-x:clip}
+.v13-site-header::before{left:calc(50% - 50vw);right:calc(50% - 50vw)}
+.sx-footer{border-top:0}
+.sx-footer::before{content:"";position:absolute;top:0;left:calc(50% - 50vw);right:calc(50% - 50vw);border-top:1px solid color-mix(in srgb,currentColor 9%,transparent);pointer-events:none}
+
+/* Story beat 3: the formed logo docks after "Sard", replacing "IO" (same proportions as the lockup:
+   disc = height of the "d" + overshoot, small gap). The dock is an empty baseline box; "IO" overlays it. */
+.sx-lockup-word{white-space:nowrap}
+.sx-dock{position:relative;display:inline-block;width:.7233em;height:.7233em;margin-left:.05em;margin-bottom:-.0133em;vertical-align:baseline}
+.sx-io{position:absolute;left:-.05em;bottom:var(--sx-io-drop,-.28em);line-height:1}
+
+/* Lower sections: one scene per screen on desktop, like the pinned scenes above */
+@media (min-width:900px){
+  .sx-motion .v13-section{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+}
+
+/* Orange serif accents: warm gradient fill + a golden glint where the lamp's beam crosses the text.
+   --sx-gx/--sx-gy/--sx-glint are driven by motion.js; without it the gradient simply sits still. */
+.sx-glint,.sx-serif:not(:has(.sx-glint)){
+  --sx-g1:#d9592a;--sx-g2:#ff8a4c;--sx-g3:#e8642f;--sx-g4:#b9492a;--sx-hi:255,222,178;
+  background-image:
+    radial-gradient(180px circle at var(--sx-gx,50%) var(--sx-gy,-40%),rgba(var(--sx-hi),calc(var(--sx-glint,0)*.95)) 0%,rgba(var(--sx-hi),calc(var(--sx-glint,0)*.45)) 32%,transparent 66%),
+    linear-gradient(100deg,var(--sx-g1) 0%,var(--sx-g2) 42%,var(--sx-g3) 68%,var(--sx-g4) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  padding:.06em .12em .16em .04em;margin:-.06em -.12em -.16em -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.v13-page.is-lit .sx-glint,.v13-page.is-lit .sx-serif:not(:has(.sx-glint)){--sx-g1:#a9401b;--sx-g2:#d9622b;--sx-g3:#c0501f;--sx-g4:#943517;--sx-hi:255,176,96}
+@media (forced-colors:active){.sx-glint,.sx-serif{background:none!important;color:CanvasText!important;-webkit-text-fill-color:currentColor!important}}
+/* One painter for the surface: html/body draw colour + grid across the whole viewport; the 1440px
+   page box stays transparent, so there is no box edge to see on wide screens in either theme. */
+.v13-browser,.v13-page,.v13-page.is-lit{background-color:transparent!important;background-image:none!important}
+
+/* ===== Palette: Ember glow (A) + Jade trust accent (B) =====
+   Orange = the brand, now lit from inside. Jade = trust: privacy, verified sources, focus, success.
+   Contrast: button text >= 4.5:1 (ember body under the label), jade text >= 4.5:1 in both themes. */
+.v13-page{--sx-jade:#2ad4b4;--sx-ember-1:#b23c0c;--sx-ember-2:#c8480f;--sx-amber:255,176,92}
+.v13-page.is-lit{--sx-jade:#0a7d69}
+
+/* Ember button: deep body under the label, amber sheen on top, warm glow around */
+.v13-primary{position:relative;isolation:isolate;overflow:hidden;color:#fff;border:0;
+  background:linear-gradient(120deg,var(--sx-ember-1),var(--sx-ember-2) 60%,#d0521a)!important;
+  box-shadow:0 10px 28px rgba(var(--sx-amber),.28),0 2px 6px rgba(120,30,0,.25),inset 0 1px 0 rgba(255,214,160,.55),inset 0 -1px 0 rgba(90,20,0,.35)!important}
+.v13-primary::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(var(--sx-amber),.38),rgba(var(--sx-amber),0) 46%),radial-gradient(120% 140% at 85% -20%,rgba(255,200,120,.45),transparent 55%);
+  opacity:.9;transition:opacity .45s var(--sx-ease),transform .6s var(--sx-ease)}
+.v13-primary:hover{box-shadow:0 16px 40px rgba(var(--sx-amber),.42),0 2px 8px rgba(120,30,0,.25),inset 0 1px 0 rgba(255,224,176,.7),inset 0 -1px 0 rgba(90,20,0,.35)!important}
+.v13-primary:hover::before{opacity:1;transform:translateY(-6%)}
+.v13-page.is-lit .v13-primary{box-shadow:0 10px 24px rgba(220,100,30,.26),0 2px 6px rgba(120,30,0,.18),inset 0 1px 0 rgba(255,214,160,.55)!important}
+
+/* Ember serif accents (A): richer amber in dark; light theme keeps every stop >= 3:1 on paper */
+.sx-glint,.sx-serif:not(:has(.sx-glint)){--sx-g1:#ff5a1f;--sx-g2:#ff8a35;--sx-g3:#ffb455;--sx-g4:#ff7a2e}
+.v13-page.is-lit .sx-glint,.v13-page.is-lit .sx-serif:not(:has(.sx-glint)){--sx-g1:#b23c0c;--sx-g2:#d0521a;--sx-g3:#c4460f;--sx-g4:#a8370b}
+
+/* Jade = trust (B) */
+:focus-visible{outline:2px solid var(--sx-jade)!important;outline-offset:3px}
+.v13-field input:focus,.v13-field select:focus{border-color:var(--sx-jade)!important}
+.v13-form-status{color:var(--sx-jade)}
+.v13-form-status[data-state="error"]{color:var(--pop-text,#ff8a57)}
+.sx-trust{color:var(--sx-jade)}
+.sx-num{color:var(--sx-jade)}
+.sx-answer code{color:var(--sx-jade)!important}
+.sx-verified{margin-top:12px;font:500 11.5px/1.4 "Geist",sans-serif;letter-spacing:.02em;color:var(--sx-jade)}
+.v13-field input:focus-visible{outline:none!important;box-shadow:0 1px 0 0 var(--sx-jade)}
+
+/* Performance: composited layers for what animates; no filter hints */
+.sx-w{will-change:transform,opacity}
+.sx-motion .v13-hero .v13-relief{will-change:opacity}
+
+/* Jade, more present: trust markers become tinted chips, not just thin text */
+.v13-page{--sx-jade:#3ee6c5;--sx-jade-bg:rgba(62,230,197,.12);--sx-jade-line:rgba(62,230,197,.38)}
+.v13-page.is-lit{--sx-jade:#0a7d69;--sx-jade-bg:rgba(10,125,105,.09);--sx-jade-line:rgba(10,125,105,.32)}
+.sx-trust{display:inline-flex;align-items:center;gap:7px;margin-left:6px;padding:3px 11px 3px 9px;border-radius:99px;
+  background:var(--sx-jade-bg);border:1px solid var(--sx-jade-line);color:var(--sx-jade);font-weight:550}
+.sx-trust::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sx-jade);box-shadow:0 0 10px var(--sx-jade)}
+.sx-num{display:inline-block;width:fit-content;padding:4px 10px;border-radius:99px;background:var(--sx-jade-bg);border:1px solid var(--sx-jade-line);
+  color:var(--sx-jade);font-weight:600}
+.sx-verified{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--sx-jade-bg);border:1px solid var(--sx-jade-line);font-weight:600}
+.v13-form-status{font-weight:550}
+.v13-form-status:not([data-state="error"])::before{content:"✓ ";font-weight:700}
+.sx-footer-col a[href="/privacy.html"]{color:var(--sx-jade);opacity:1}

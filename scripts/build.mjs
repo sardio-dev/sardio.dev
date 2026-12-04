@@ -68,5 +68,6 @@ if (googleHtmlVerificationFile) {
 await writeFile(resolve(outputDir, 'index.html'), html, 'utf8');
 await cp(resolve('src/styles.css'), resolve(outputDir, 'assets/styles.css'));
 await cp(resolve('src/main.js'), resolve(outputDir, 'assets/main.js'));
+await cp(resolve('src/motion.js'), resolve(outputDir, 'assets/motion.js'));
 
 console.log(`Built SardIO landing page → ${outputDir}`);

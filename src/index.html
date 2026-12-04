@@ -8,7 +8,7 @@
   <!-- Primary SEO Meta Tags -->
   <title>SardIO — Useful AI, thoughtfully made</title>
   <meta name="title" content="SardIO — Useful AI, thoughtfully made">
-  <meta name="description" content="SardIO is an independent product studio. We build straightforward web and mobile software powered by AI—no bloated dashboards, just tools that get real work done.">
+  <meta name="description" content="SardIO is an independent AI studio crafting premium, private AI products for everyday life. No AI slop, no made-up answers, no data harvesting.">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Ahmed Sayed">
   <link rel="canonical" href="https://sardio.dev/">
@@ -28,7 +28,7 @@
   <meta property="og:url" content="https://sardio.dev/">
   <meta property="og:site_name" content="SardIO">
   <meta property="og:title" content="SardIO — Useful AI, thoughtfully made">
-  <meta property="og:description" content="An independent product studio building straightforward web and mobile software powered by AI.">
+  <meta property="og:description" content="An independent AI studio crafting premium, private AI products for everyday life. No AI slop.">
   <meta property="og:image" content="https://sardio.dev/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,7 +38,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://sardio.dev/">
   <meta name="twitter:title" content="SardIO — Useful AI, thoughtfully made">
-  <meta name="twitter:description" content="An independent product studio building straightforward web and mobile software powered by AI.">
+  <meta name="twitter:description" content="An independent AI studio crafting premium, private AI products for everyday life. No AI slop.">
   <meta name="twitter:image" content="https://sardio.dev/assets/og-image.png">
 
   <!-- Favicons & App Icons -->
@@ -48,11 +48,22 @@
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="assets/geist-logo-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Motion pre-states, set before first paint so nothing flashes and re-animates.
+       Fail-safe: if motion.js has not taken over within 3 s, everything is revealed. -->
+  <script>(function(d){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('sx-js');if(sessionStorage.getItem('sardio-intro')!=='1')d.classList.add('sx-intro-pending');setTimeout(function(){if(d.classList.contains('sx-js')){d.dataset.sxFallback='1';d.classList.remove('sx-js','sx-intro-pending');}},3000);}catch(e){}})(document.documentElement);</script>
 
   <!-- Stylesheets & Scripts -->
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/main.js" defer></script>
+  <!-- Motion layer (GSAP 3, ScrollTrigger, SplitText, Lenis; all self-hosted). Off under prefers-reduced-motion. -->
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/motion.js" defer></script>
 
   <!-- Structured Data (JSON-LD for Search Engines) -->
   <script type="application/ld+json">
@@ -68,13 +79,14 @@
       "email": "asayed@sardio.dev"
     },
     "foundingDate": "2026",
-    "description": "SardIO is an independent AI product studio building focused mobile and web software."
+    "description": "SardIO is an independent AI studio crafting premium, private AI products for everyday life."
   }
   </script>
 </head>
 <body>
 <div class="v13-browser">
   <div class="v13-page" id="v13Page">
+    <div class="sx-cover" aria-hidden="true"></div>
     <header class="v13-site-header">
       <div class="v13-nav">
         <a class="v13-logo" href="#hero" aria-label="SardIO home">
@@ -96,11 +108,11 @@
         <div class="v13-copy">
           <div class="v13-kicker beam-fragment beam-block beam-accent" data-beam-text="SardIO · Independent AI Studio" data-beam-response=".35">SardIO · Independent AI Studio</div>
           <h1 class="v13-title" id="heroTitle">
-            <span class="beam-fragment beam-neutral" data-beam-text="AI should make software" data-beam-response="1">AI should make software</span><br>
-            <span class="beam-fragment beam-neutral" data-beam-text="more useful—not more complicated." data-beam-response="1">more useful—not more complicated.</span>
+            <span class="beam-fragment beam-neutral" data-beam-text="AI without" data-beam-response="1">AI without</span><br>
+            <span class="beam-fragment beam-neutral sx-serif" data-beam-text="the slop." data-beam-response="1">the slop.</span>
           </h1>
-          <div class="v13-body beam-fragment beam-block beam-neutral" data-beam-text="We build straightforward web and mobile tools powered by AI. No bloated dashboards or tech gimmicks—just software that gets real work done." data-beam-response=".72">We build straightforward web and mobile tools powered by AI. No bloated dashboards or tech gimmicks—just software that gets real work done.</div>
-          <p class="v13-product-teaser">Currently building our first tool for developer workflows.</p>
+          <div class="v13-body beam-fragment beam-block beam-neutral" data-beam-text="SardIO is an independent studio crafting premium AI products for everyday life. Private by design, accurate by obsession, and built for the craft rather than for growth targets. We take the time it takes." data-beam-response=".72">SardIO is an independent studio crafting premium AI products for everyday life. Private by design, accurate by obsession, and built for the craft rather than for growth targets. We take the time it takes.</div>
+          <p class="v13-product-teaser">Fewer products. More polish. <span class="sx-trust">Your data stays yours.</span></p>
           <div class="v13-actions">
             <a class="v13-primary" href="#about">About SardIO →</a>
             <a class="v13-secondary" href="#waitlist">Join the waitlist<b>↘</b></a>
@@ -115,19 +127,50 @@
           <div class="v13-eyebrow">About SardIO</div>
           <div class="v13-about-layout">
             <div class="v13-about-intro">
-              <h2 id="aboutTitle">Why we started SardIO.</h2>
-              <p>Powerful AI models are everywhere, but most software that uses them feels clunky or over-engineered. We're building simple, focused products where AI does the heavy lifting quietly in the background.</p>
+              <h2 id="aboutTitle">Why we started <em class="sx-serif">SardIO.</em></h2>
+              <p>AI is everywhere now, and most of it is built to grab attention, harvest data and hit the next quarterly target. It ships fast and rough: filler text, confident wrong answers, dark patterns. We started SardIO to do the opposite. Build fewer things, build them right, and treat your privacy as the starting point, never an afterthought.</p>
             </div>
             <div class="v13-about-details">
               <article class="v13-about-detail">
                 <h3>What we're building</h3>
-                <p><strong>Founded in 2026,</strong> SardIO is an independent product studio. We craft clean, single-purpose web and mobile apps that turn complex AI capabilities into effortless daily tools.</p>
-              </article>
-              <article class="v13-about-detail">
-                <h3>Behind the name</h3>
-                <p>The name pairs <strong>Sard</strong> (سرد)—the Arabic concept of structured, narrative flow and order—with <strong>IO</strong>, the foundational language of computing and software.</p>
+                <p><strong>Premium AI for daily life.</strong> Every product is private by default, grounded in real information, and polished until it quietly disappears into your routine. Founded in 2026 as an independent studio, built around people rather than growth charts.</p>
               </article>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sx-story" id="name" aria-labelledby="storyTitle">
+        <div class="sx-stage">
+          <div class="sx-story-copy">
+            <div class="v13-eyebrow" id="storyTitle">Behind the name</div>
+            <div class="sx-beat"><span class="sx-beat-word sx-ar" lang="ar">سرد</span><h3>Sard</h3>
+              <p>In Arabic, sard is the craft of linking rings into chain-mail: one ring at a time, each one exact, or the whole piece fails. It also means telling a story in careful order. Precision and patience, in one word.</p></div>
+            <div class="sx-beat"><span class="sx-beat-word">I&nbsp;·&nbsp;O</span><h3>IO</h3>
+              <p>Input and output: the language every piece of software speaks. What goes in, what comes out, and nothing hidden in between.</p></div>
+            <div class="sx-beat"><span class="sx-beat-word sx-lockup-word"><span class="sx-sard">Sard</span><span class="sx-dock"><span class="sx-io">IO</span></span></span><h3>Linked</h3>
+              <p>The I and the O in our mark are two links of one chain. AI linked to real life, made with the accuracy and determination of the old craft.</p></div>
+          </div>
+          <div class="sx-story-visual" aria-hidden="true">
+            <div class="sx-halo"></div>
+            <svg class="sx-story-mark" viewBox="16 16 224 224" focusable="false"><circle class="sx-disc" cx="128" cy="128" r="112"/><path class="sx-cap" d="M99.5 56.0Q112.96 56.0 122.48 65.52Q132.0 75.04 132.0 88.5V155.18Q124.81 153.40 119.20 147.80Q117.40 146.00 116.0 144.04V88.5Q116.0 81.67 111.17 76.83Q106.33 72.0 99.5 72.0Q92.67 72.0 87.83 76.83Q83.0 81.67 83.0 88.5V167.5Q83.0 174.33 87.83 179.17Q92.67 184.0 99.5 184.0Q106.33 184.0 111.17 179.17Q111.95 178.39 112.60 177.56Q119.87 181.51 128.15 183.03Q125.94 187.02 122.48 190.48Q112.96 200.0 99.50 200.00Q86.04 200.00 76.52 190.48Q67.0 180.96 67.0 167.5V88.5Q67.0 75.04 76.52 65.52Q86.04 56.00 99.5 56.0Z"/><path class="sx-ring" d="M139.0 78.0Q159.71 78.00 174.36 92.64Q189.0 107.29 189.0 128.00Q189.0 148.71 174.36 163.36Q159.71 178.0 139.00 178.0Q118.29 178.0 103.64 163.36Q89.00 148.71 89.00 128.0L89.0 127.97Q89.01 107.28 103.64 92.64Q106.66 89.63 109.93 87.24Q110.0 87.85 110.0 88.5V110.11Q105.00 118.02 105.00 128.0Q105.0 142.08 114.96 152.04Q124.92 162.00 139.00 162.00Q153.08 162.0 163.04 152.04Q173.0 142.08 173.0 128.00Q173.0 113.92 163.04 103.96Q153.08 94.00 139.0 94.00Q138.50 94.00 138.0 94.01V88.5Q138.0 83.00 136.66 78.05Q137.82 78.0 139.0 78.0Z"/><path class="sx-cut" d="M99.5 56.0Q112.96 56.0 122.48 65.52Q132.0 75.04 132.0 88.5V155.18Q124.81 153.40 119.20 147.80Q117.40 146.00 116.0 144.04V88.5Q116.0 81.67 111.17 76.83Q106.33 72.0 99.5 72.0Q92.67 72.0 87.83 76.83Q83.0 81.67 83.0 88.5V167.5Q83.0 174.33 87.83 179.17Q92.67 184.0 99.5 184.0Q106.33 184.0 111.17 179.17Q111.95 178.39 112.60 177.56Q119.87 181.51 128.15 183.03Q125.94 187.02 122.48 190.48Q112.96 200.0 99.50 200.00Q86.04 200.00 76.52 190.48Q67.0 180.96 67.0 167.5V88.5Q67.0 75.04 76.52 65.52Q86.04 56.00 99.5 56.0Z"/><path class="sx-cut" d="M139.0 78.0Q159.71 78.00 174.36 92.64Q189.0 107.29 189.0 128.00Q189.0 148.71 174.36 163.36Q159.71 178.0 139.00 178.0Q118.29 178.0 103.64 163.36Q89.00 148.71 89.00 128.0L89.0 127.97Q89.01 107.28 103.64 92.64Q106.66 89.63 109.93 87.24Q110.0 87.85 110.0 88.5V110.11Q105.00 118.02 105.00 128.0Q105.0 142.08 114.96 152.04Q124.92 162.00 139.00 162.00Q153.08 162.0 163.04 152.04Q173.0 142.08 173.0 128.00Q173.0 113.92 163.04 103.96Q153.08 94.00 139.0 94.00Q138.50 94.00 138.0 94.01V88.5Q138.0 83.00 136.66 78.05Q137.82 78.0 139.0 78.0Z"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="v13-section sx-principles" id="principles" aria-labelledby="principlesTitle">
+        <div class="v13-section-inner">
+          <div class="v13-eyebrow">How we build</div>
+          <h2 id="principlesTitle">Craft over <em class="sx-serif">greed.</em></h2>
+          <div class="sx-principle-grid">
+            <article class="sx-principle sx-lit"><span class="sx-num">01</span><h3>No AI slop</h3>
+              <p>No filler text, sparkle buttons or engagement tricks. Every word, pixel and notification has to earn its place.</p></article>
+            <article class="sx-principle sx-lit"><span class="sx-num">02</span><h3>Private by design</h3>
+              <p>Privacy is where we start, not a setting you have to hunt for. We collect the minimum, keep it on your side wherever we can, and never sell it.</p></article>
+            <article class="sx-principle sx-lit"><span class="sx-num">03</span><h3>Accurate, not approximate</h3>
+              <p>Our products answer from real information and say so when they are unsure. Like sard, every link has to hold.</p></article>
+            <article class="sx-principle sx-lit"><span class="sx-num">04</span><h3>Built for the craft</h3>
+              <p>No growth hacks, no dark patterns, no quarterly pressure. We build because building well matters, and we give each product the time it needs.</p></article>
           </div>
         </div>
       </section>
@@ -136,8 +179,8 @@
         <div class="v13-section-inner v13-waitlist-layout">
           <div>
             <div class="v13-eyebrow">Early access</div>
-            <h2 id="waitlistTitle">Be first to try what we build.</h2>
-            <p class="v13-lead">We are keeping SardIO close to real users while the first developer-workflow tool takes shape. Leave your email and we will share a quiet update when it is ready.</p>
+            <h2 id="waitlistTitle">Be first to try <em class="sx-serif">what we build.</em></h2>
+            <p class="v13-lead">We keep SardIO close to real people while our first products take shape. Leave your email and we will send one quiet update when there is something worth your time. No spam, no tracking, and your address is never sold.</p>
           </div>
           <form class="v13-form" id="waitlistForm" novalidate>
             <div class="v13-field">
@@ -155,12 +198,12 @@
       <section class="v13-section" id="contact" aria-labelledby="contactTitle">
         <div class="v13-section-inner v13-contact-compact">
           <div class="v13-eyebrow">Contact</div>
-          <h2 id="contactTitle">Let's start a conversation.</h2>
-          <p class="v13-lead">Whether you're reviewing a startup application, looking to collaborate, or just curious about what we're working on, feel free to drop a line.</p>
+          <h2 id="contactTitle">Let's start a <em class="sx-serif">conversation.</em></h2>
+          <p class="v13-lead">Want to collaborate, have an everyday problem that deserves to be solved properly, or simply share our view of what AI should be? Write to us. We read every message.</p>
           <div class="v13-contact-grid">
             <a class="v13-contact-link" href="mailto:asayed@sardio.dev">
               <span class="v13-contact-person">
-                <small>Contact Ahmed . The Founder</small>
+                <small>Ahmed Sayed · Founder</small>
               </span>
               <strong>asayed@sardio.dev ↗</strong>
             </a>
@@ -173,14 +216,29 @@
       </section>
     </main>
 
-    <footer class="v13-footer">
-      <div><strong>sardIO</strong> · sardio.dev · © <span id="v13Year">2026</span></div>
-      <div class="v13-footer-right">
-        <span class="v13-privacy-note">Independent AI product studio · Founded in 2026</span>
-        <span class="v13-social-links" aria-label="SardIO online profiles">
+    <footer class="sx-footer">
+      <div class="sx-footer-top">
+        <div class="sx-footer-brand">
+          <a class="sx-footer-logo" href="#hero" aria-label="SardIO home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552.74 144.66" class="sx-footer-lockup" aria-hidden="true" focusable="false"><g transform="translate(-8.32 142.00)"><path fill="currentColor" d="M56.04 2.4Q40.56 2.4 30.26 -2.22Q19.96 -6.84 14.54 -14.96Q9.12 -23.08 8.32 -33.52L30.2 -34.68Q31.72 -25.72 37.54 -20.54Q43.36 -15.36 56.08 -15.36Q65.96 -15.36 71.3 -18.58Q76.64 -21.8 76.64 -28.8Q76.64 -32.72 74.84 -35.32Q73.04 -37.92 67.78 -39.88Q62.52 -41.84 52.36 -43.68Q36.88 -46.52 28.1 -50.68Q19.32 -54.84 15.76 -60.94Q12.2 -67.04 12.2 -75.76Q12.2 -90.36 23.2 -99.58Q34.2 -108.8 54.92 -108.8Q69.64 -108.8 79.02 -103.92Q88.4 -99.04 93.24 -91.06Q98.08 -83.08 99 -73.84L77.24 -72.64Q76.92 -77.64 74.5 -81.84Q72.08 -86.04 67.28 -88.54Q62.48 -91.04 54.52 -91.04Q44.28 -91.04 39.26 -87.02Q34.24 -83 34.24 -76.64Q34.24 -71.88 36.22 -68.84Q38.2 -65.8 43.16 -63.88Q48.12 -61.96 56.68 -60.52Q72.72 -58 81.92 -53.92Q91.12 -49.84 94.9 -43.74Q98.68 -37.64 98.68 -28.96Q98.68 -14 86.9 -5.8Q75.12 2.4 56.04 2.4ZM150.36 2.4Q133.84 2.4 123.88 -5.24Q113.92 -12.88 113.92 -26.56Q113.92 -40.32 122.22 -48.1Q130.52 -55.88 147.96 -59.2L184.52 -66.16Q184.52 -78.56 178.76 -84.72Q173 -90.88 161.64 -90.88Q151.48 -90.88 145.62 -86.3Q139.76 -81.72 137.64 -73.08L115.72 -74.44Q118.76 -90.36 130.72 -99.58Q142.68 -108.8 161.64 -108.8Q183.24 -108.8 194.48 -97.32Q205.72 -85.84 205.72 -65.04V-23.68Q205.72 -19.76 207.1 -18.24Q208.48 -16.72 211.48 -16.72H215.28V0.0Q214.28 0.28 212.04 0.46Q209.8 0.64 207.44 0.64Q200.52 0.64 195.68 -1.6Q190.84 -3.84 188.4 -8.9Q185.96 -13.96 185.96 -22.56L188.12 -21.6Q186.56 -14.68 181.24 -9.2Q175.92 -3.72 167.9 -0.66Q159.88 2.4 150.36 2.4ZM153.8 -14.32Q163.36 -14.32 170.22 -18.04Q177.08 -21.76 180.8 -28.34Q184.52 -34.92 184.52 -43.36V-50.16L153.48 -44.16Q143.84 -42.32 139.9 -38.5Q135.96 -34.68 135.96 -28.56Q135.96 -21.8 140.68 -18.06Q145.4 -14.32 153.8 -14.32ZM231.04 0.0V-106.4H250.4L251.28 -78.16L249.44 -78.72Q251.64 -93.2 258.32 -99.8Q265 -106.4 276.36 -106.4H286.52V-87.44H276.44Q268.32 -87.44 262.98 -84.78Q257.64 -82.12 254.94 -76.72Q252.24 -71.32 252.24 -62.76V0.0ZM337.64 2.4Q323.92 2.4 313.9 -4.42Q303.88 -11.24 298.5 -23.7Q293.12 -36.16 293.12 -53.2Q293.12 -70.24 298.52 -82.7Q303.92 -95.16 313.96 -101.98Q324 -108.8 337.64 -108.8Q348.52 -108.8 357.16 -104.24Q365.8 -99.68 370.16 -91.44V-142.0H391.36V0.0H371.64L371.04 -15.92Q366.64 -7.32 357.74 -2.46Q348.84 2.4 337.64 2.4ZM343.2 -15.96Q351.88 -15.96 357.88 -20.4Q363.88 -24.84 367.02 -33.22Q370.16 -41.6 370.16 -53.2Q370.16 -65.12 367.02 -73.42Q363.88 -81.72 357.88 -86.08Q351.88 -90.44 343.2 -90.44Q330.36 -90.44 322.76 -80.5Q315.16 -70.56 315.16 -53.2Q315.16 -36.08 322.78 -26.02Q330.4 -15.96 343.2 -15.96Z"/><path fill="#ff5a1f" transform="translate(406.07 -152.33) scale(0.65)" d="M128.0 16.0C189.86 16.0 240.0 66.14 240.0 128.0C240.0 189.86 189.86 240.0 128.0 240.0C66.14 240.0 16.0 189.86 16.0 128.0C16.0 66.14 66.14 16.0 128.0 16.0ZM99.5 56.0Q86.04 56 76.52 65.52Q67.0 75.04 67.0 88.5V167.5Q67.0 180.96 76.52 190.48Q86.04 200 99.5 200Q112.96 200.0 122.48 190.48Q125.94 187.02 128.15 183.03Q119.87 181.51 112.6 177.56Q111.95 178.39 111.17 179.17Q106.33 184.0 99.5 184.0Q92.67 184.0 87.83 179.17Q83.0 174.33 83.0 167.5V88.5Q83.0 81.67 87.83 76.83Q92.67 72.0 99.5 72.0Q106.33 72.0 111.17 76.83Q116.0 81.67 116.0 88.5V144.04Q117.4 146 119.2 147.8Q124.81 153.4 132.0 155.18V88.5Q132.0 75.04 122.48 65.52Q112.96 56.0 99.5 56.0ZM139.0 78.0Q137.82 78.0 136.66 78.05Q138.0 83 138.0 88.5V94.01Q138.5 94 139.0 94Q153.08 94 163.04 103.96Q173.0 113.92 173.0 128Q173.0 142.08 163.04 152.04Q153.08 162.0 139 162Q124.92 162 114.96 152.04Q105.0 142.08 105 128.0Q105 118.02 110.0 110.11V88.5Q110.0 87.85 109.93 87.24Q106.66 89.63 103.64 92.64Q89.01 107.28 89.0 127.97L89 128.0Q89 148.71 103.64 163.36Q118.29 178.0 139 178.0Q159.71 178.0 174.36 163.36Q189.0 148.71 189.0 128Q189.0 107.29 174.36 92.64Q159.71 78 139.0 78.0Z"/></g></svg></a>
+          <p>An independent studio crafting premium, private AI products for everyday life. No slop, no greed, just careful work.</p>
+        </div>
+        <nav class="sx-footer-col" aria-label="Studio">
+          <h3>Studio</h3>
+          <a href="#hero">Vision</a><a href="#about">About</a><a href="#principles">How we build</a><a href="#waitlist">Waitlist</a>
+        </nav>
+        <div class="sx-footer-col">
+          <h3>Contact</h3>
+          <a href="mailto:hello@sardio.dev">hello@sardio.dev</a><a href="mailto:asayed@sardio.dev">asayed@sardio.dev</a>
           <a href="https://github.com/sardio-dev" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://github.com/sardio-dev/sardio.dev" target="_blank" rel="noreferrer">Source</a>
-        </span>
+        </div>
+        <nav class="sx-footer-col" aria-label="Legal">
+          <h3>Legal</h3>
+          <a href="/terms.html">Terms &amp; Conditions</a><a href="/privacy.html">Privacy Policy</a>
+        </nav>
+      </div>
+      <div class="sx-footer-bottom">
+        <span>© <span id="v13Year">2026</span> SardIO LLC. All rights reserved.</span>
+        <span>Polished by hand. No AI slop.</span>
       </div>
     </footer>
   </div>
