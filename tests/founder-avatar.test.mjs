@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-test("founder avatar keeps a readable portrait against the scrolling light veil", async () => {
-  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
-  assert.match(
-    css,
-    /\.v13-founder-avatar img\{\s*filter:\s*brightness\(1\.4[0-9]\) contrast\(\.9[0-9]\) saturate\(1\.0[0-9]\)/,
-    "portrait should receive a local brightness lift instead of relying on page lighting",
-  );
+test("founder photo is not shown or published", async () => {
+  const html = await readFile(new URL("../src/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /founder-ahmed-(dark|light)\.png/, "page must not reference the founder portrait");
+  assert.doesNotMatch(html, /v13-founder-avatar/, "contact link must not render the avatar figure");
+  for (const name of ["founder-ahmed-dark.png", "founder-ahmed-light.png"]) {
+    await assert.rejects(access(new URL(`../public/assets/${name}`, import.meta.url)), `${name} must not be deployed`);
+  }
 });

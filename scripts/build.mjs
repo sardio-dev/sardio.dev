@@ -41,7 +41,6 @@ const required = [
   'id="about"',
   'id="contact"',
   'Ahmed Sayed',
-  'assets/founder-ahmed-dark.png',
   'assets/styles.css',
   'assets/main.js'
 ];
