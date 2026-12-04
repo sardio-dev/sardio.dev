@@ -189,6 +189,18 @@
       scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'top 35%', scrub: 0.8 } });
   }
 
+  // Phones get the end state of the hero story: one calm, grounded product card under the actions.
+  if (hero && !desktop) {
+    const card = document.createElement('div');
+    card.className = 'sx-core-mobile';
+    card.setAttribute('aria-hidden', 'true');
+    card.innerHTML = `<div class="sx-tool"><div class="sx-prompt"><span>›</span> summarise my lease</div>
+      <div class="sx-answer">Rent rises 3% on 1 March <code>§4.2</code>. Notice period is three months <code>§9</code>.<br>No pet clause found, so I won't guess.</div>
+      <div class="sx-verified">✓ Every answer cited from your document</div></div>`;
+    hero.querySelector('.v13-copy')?.append(card);
+    heroIn = () => g.fromTo(card, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1, ease: EASE.enter, delay: 0.25 });
+  }
+
   const heroLines = document.querySelectorAll('#heroTitle > span');
   const heroRest = document.querySelectorAll('.v13-kicker, .v13-body, .v13-product-teaser, .v13-actions > *');
   const chrome = document.querySelectorAll('.v13-menu, .v13-theme-toggle');
@@ -252,7 +264,7 @@
   const about = document.getElementById('about');
   const why = document.querySelector('.v13-about-intro p');
   if (why) {
-    const words = window.SplitText.create(why, { type: 'words' }).words;
+    const words = window.SplitText.create(why, { type: 'words', aria: 'none' }).words;   // no aria-label on <p>
     if (about && desktop) {
       const read = words.length * 0.1 + 0.7;
       g.timeline({ scrollTrigger: { trigger: about, start: 'top top', end: '+=140%', pin: true, scrub: 0.8, anticipatePin: 1 } })

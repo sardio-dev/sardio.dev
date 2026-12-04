@@ -499,3 +499,20 @@ body{overflow-x:clip}
 .v13-form-status{font-weight:550}
 .v13-form-status:not([data-state="error"])::before{content:"✓ ";font-weight:700}
 .sx-footer-col a[href="/privacy.html"]{color:var(--sx-jade);opacity:1}
+.sx-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Name story lockup: static layouts (phone, reduced motion) show Sard + logo directly;
+   the pinned scene hides this mark because the flying logo docks there instead. */
+.sx-dock-mark{position:absolute;inset:0;width:100%;height:100%;display:none}
+.sx-story:not(.is-pinned) .sx-dock-mark{display:block}
+.sx-story:not(.is-pinned) .sx-io{display:none}
+
+/* Phone hero: the grounded product card under the actions */
+.sx-core-mobile{margin-top:34px;max-width:420px}
+.sx-core-mobile .sx-tool{width:auto}
+@media (min-width:900px){.sx-core-mobile{display:none}}
+
+/* Phone polish: chip alignment, comfortable footer tap targets */
+@media (max-width:560px){.sx-trust{margin:10px 0 0}}
+@media (max-width:899px){.sx-footer-col a{padding:11px 0;margin:0}.sx-footer-col h3{margin-bottom:6px}}
+@media (max-width:899px){.sx-story-visual{display:none}}
