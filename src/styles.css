@@ -250,5 +250,8 @@ body:has(.v13-page.is-lit){background:#f7f4ee}
 .v13-section,.v13-waitlist-section{padding-block:clamp(64px,7vw,96px)}
 #contact{padding-top:clamp(64px,7vw,96px);min-height:0}
 
-/* The I + O link mark stands in for the letters "IO" in the wordmark, sized to the cap height. */
-.v13-logo-io{display:block;flex:none;width:.62em;height:.8em;margin:0 0 -.04em .09em}
+/* Logo lockup (sardio-logo kit): "sard" in Geist Medium, tracking -1%, followed by the Linked IO disc,
+   which stands in for the letters "IO". Disc diameter = height of the "d" plus overshoot; gap = .05em. */
+@font-face{font-family:"Geist Logo";src:url("geist-logo-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+.v13-logo-wordmark{font-family:"Geist Logo","Segoe UI",Arial,sans-serif;font-weight:500;letter-spacing:-.01em}
+.v13-logo-io{display:block;flex:none;width:.7233em;height:.7233em;margin:0 0 -.0133em .05em}

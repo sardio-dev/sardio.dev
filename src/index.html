@@ -47,6 +47,8 @@
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="assets/geist-logo-500.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Stylesheets & Scripts -->
   <link rel="stylesheet" href="assets/styles.css">
@@ -76,18 +78,7 @@
     <header class="v13-site-header">
       <div class="v13-nav">
         <a class="v13-logo" href="#hero" aria-label="SardIO home">
-          <span class="v13-logo-wordmark"><span class="beam-fragment beam-neutral" data-beam-text="sard" data-beam-response=".24">sard</span><svg class="v13-logo-io" viewBox="-20 -2.6 82 105.2" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <clipPath id="sardio-t"><rect x="-80" y="-80" width="260" height="130"/></clipPath>
-    <clipPath id="sardio-b"><rect x="-80" y="50" width="260" height="130"/></clipPath>
-    <mask id="sardio-ma" maskUnits="userSpaceOnUse" x="-80" y="-80" width="260" height="260"><rect x="-80" y="-80" width="260" height="260" fill="#fff"/><g clip-path="url(#sardio-b)"><path d="M54.3 59.6A28 28 0 1 1 54.3 40.4" fill="none" stroke="#000" stroke-width="15"/></g></mask>
-    <mask id="sardio-mb" maskUnits="userSpaceOnUse" x="-80" y="-80" width="260" height="260"><rect x="-80" y="-80" width="260" height="260" fill="#fff"/><g clip-path="url(#sardio-t)"><path d="M-14 57L-14 82.6A14 14 0 0 0 14 82.6L14 17.4A14 14 0 0 0 -14 17.4L-14 43" fill="none" stroke="#000" stroke-width="15"/></g></mask>
-  </defs>
-  <g fill="none" stroke-width="12" stroke-linecap="round">
-    <path d="M-14 57L-14 82.6A14 14 0 0 0 14 82.6L14 17.4A14 14 0 0 0 -14 17.4L-14 43" stroke="#b83b14" mask="url(#sardio-ma)"/>
-    <path d="M54.3 59.6A28 28 0 1 1 54.3 40.4" stroke="#ff5a1f" mask="url(#sardio-mb)"/>
-  </g>
-          </svg></span>
+          <span class="v13-logo-wordmark"><span class="beam-fragment beam-neutral" data-beam-text="sard" data-beam-response=".24">sard</span><svg class="v13-logo-io" viewBox="16 16 224 224" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="#ff5a1f" d="M128.0 16.0C189.86 16.0 240.0 66.14 240.0 128.0C240.0 189.86 189.86 240.0 128.0 240.0C66.14 240.0 16.0 189.86 16.0 128.0C16.0 66.14 66.14 16.0 128.0 16.0ZM98.0 46.0Q81.85 46 70.42 57.42Q59.0 68.85 59.0 85.0V171.0Q59 187.15 70.42 198.58Q81.85 210 98 210Q114.15 210.0 125.58 198.58Q129.81 194.35 132.47 189.47Q121.77 188.12 112.52 183.27Q112.01 183.86 111.44 184.44Q105.87 190.0 98 190.0Q90.13 190.0 84.56 184.44Q79.0 178.87 79.0 171.0V85.0Q79.0 77.13 84.56 71.56Q90.13 66.0 98.0 66.0Q105.87 66.0 111.44 71.56Q117.0 77.13 117.0 85.0V146.05Q118.26 147.69 119.79 149.21Q127.12 156.55 137.0 157.76V85.0Q137.0 68.85 125.58 57.42Q114.15 46.0 98.0 46.0ZM85.0 128.0Q85.0 151.2 101.4 167.6Q117.8 184.0 141 184Q164.2 184 180.6 167.6Q197.0 151.2 197.0 128Q197.0 104.8 180.6 88.4Q164.27 72.07 141.21 72Q143.0 78.13 143.0 85.0V92.05Q156.63 92.71 166.46 102.54Q177.0 113.09 177.0 128Q177.0 142.91 166.46 153.46Q155.91 164.0 141 164.0Q126.09 164.0 115.54 153.46Q105 142.91 105 128.0Q105 116.75 111.0 107.99V85.0Q111.0 82.86 110.4 80.97Q105.67 84.13 101.4 88.4Q85.01 104.79 85.0 127.97Z"/></svg></span>
         </a>
         <button class="v13-menu-button" id="v13MenuButton" type="button" aria-expanded="false" aria-controls="v13SiteMenu" aria-label="Open navigation"><span></span><span></span></button>
         <nav class="v13-menu" id="v13SiteMenu" aria-label="Main navigation">
