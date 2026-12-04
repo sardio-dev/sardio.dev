@@ -109,12 +109,13 @@
   const ringD = storyMark?.querySelector('.sx-ring')?.getAttribute('d') || '';
   const desktop = window.matchMedia('(min-width: 900px)').matches;
 
+  // Typical AI-app slop: upsells, filler, unverified confidence. All one quiet tone, no rainbow.
   const clutter = [
-    ['ai', '✨ Ask AI', 59, 14], ['pill', 'Upgrade to Pro', 80, 9], ['badge', '99+', 93, 20],
+    ['ai', '✦ Ask AI', 59, 14], ['pill', 'Upgrade to Pro', 80, 9], ['badge', '99+', 93, 20],
     ['toggle', 'Autopilot', 65, 27], ['meter', 'Tokens left · 12,480', 84, 33], ['chart', 'Usage ↑ 32%', 59, 42],
-    ['select', 'Model: turbo-preview-0613 ▾', 75, 47], ['spin', 'Thinking…', 91, 55], ['pill', 'Beta', 63, 60],
-    ['chat', 'How can I help you today? 🤖', 77, 64], ['stars', 'Rate us ★★★★☆', 59, 74], ['pill', 'New! Agents 2.0', 89, 72],
-    ['tip', 'Step 3 of 12', 68, 82], ['meter', 'Credits · 3 left', 82, 86], ['ai', '✨ Generate', 93, 41],
+    ['select', 'Model: turbo-preview-0613 ▾', 75, 47], ['spin', 'Thinking…', 91, 55], ['pill', 'Confidence: 99% (unverified)', 63, 60],
+    ['chat', '“As an AI language model…”', 77, 64], ['stars', 'Rate us ★★★★☆', 59, 74], ['pill', 'New! Agents 2.0', 89, 72],
+    ['tip', 'Source: [citation needed]', 68, 82], ['meter', 'Credits · 3 left', 82, 86], ['ai', '✦ Generate 10 more', 93, 41],
     ['cookie', 'We value your privacy · Accept all', 71, 93], ['pill', 'Prompt templates (48)', 61, 52], ['toggle', 'Smart mode', 89, 92],
   ];
   const widget = ([k, t]) => k === 'toggle' ? `<i></i>${t}` : k === 'meter' ? `${t}<b></b>` : k === 'spin' ? `<i></i>${t}`
@@ -126,11 +127,11 @@
     layer.setAttribute('aria-hidden', 'true');
     layer.innerHTML = clutter.map((c) => `<div class="sx-w sx-w-${c[0]}" style="left:${c[2]}%;top:${c[3]}%">${widget(c)}</div>`).join('') + `
       <div class="sx-cap1">Most AI software today.</div>
-      <div class="sx-cap2">What we build: one tool, one job.</div>
+      <div class="sx-cap2">What we build: clean, grounded, polished.</div>
       <div class="sx-core">
         <svg class="sx-core-mark" viewBox="16 16 224 224"><path fill="#ff5a1f" d="${markPath}"/></svg>
-        <div class="sx-tool"><div class="sx-prompt"><span>›</span> explain this stack trace</div>
-          <div class="sx-answer"><b>AuthMiddleware</b> reads <code>req.user</code> before the session refresh finishes.<br>Await <code>refreshSession()</code> on line 42.</div></div>
+        <div class="sx-tool"><div class="sx-prompt"><span>›</span> summarise my lease</div>
+          <div class="sx-answer">Rent rises 3% on 1 March <code>§4.2</code>. Notice period is three months <code>§9</code>.<br>No pet clause found, so I won't guess.</div></div>
       </div>`;
     hero.append(layer);
     const widgets = [...layer.querySelectorAll('.sx-w')];
@@ -182,7 +183,7 @@
     intro.className = 'sx-intro';
     intro.setAttribute('aria-hidden', 'true');
     intro.innerHTML = `<svg class="sx-intro-mark" viewBox="16 16 224 224"><circle class="sx-disc" cx="128" cy="128" r="112"/>
-      <path class="sx-cap" d="${capD}"/><path class="sx-ring" d="${ringD}"/></svg><div class="sx-intro-word">sard<span>io</span></div>`;
+      <path class="sx-cap" d="${capD}"/><path class="sx-ring" d="${ringD}"/><path class="sx-cut" d="${capD}"/><path class="sx-cut" d="${ringD}"/></svg><div class="sx-intro-word">sard<span>io</span></div>`;
     page.prepend(intro);
     const im = intro.querySelector('.sx-intro-mark');
     g.set(headerMark, { autoAlpha: 0 });
@@ -194,7 +195,7 @@
       .from(im.querySelector('.sx-ring'), { x: 150, autoAlpha: 0, duration: 0.9 }, 0)
       .from('.sx-intro-word', { autoAlpha: 0, y: 16, duration: 0.6 }, 0.35)
       .from(im.querySelector('.sx-disc'), { scale: 0, transformOrigin: '50% 50%', duration: 0.7, ease: 'power4.out' }, 0.85)
-      .to(im.querySelectorAll('.sx-cap, .sx-ring'), { fill: 'var(--surface)', duration: 0.4 }, 0.95)
+      .fromTo(im.querySelectorAll('.sx-cut'), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.95)
       .to('.sx-intro-word', { autoAlpha: 0, y: -10, duration: 0.35 }, 1.25)
       .add(() => {
         const a = im.getBoundingClientRect(), b = headerMark.getBoundingClientRect();
@@ -217,7 +218,9 @@
     story.classList.add('is-pinned');
     const beats = story.querySelectorAll('.sx-beat');
     const cap = storyMark.querySelector('.sx-cap'), ring = storyMark.querySelector('.sx-ring'), disc = storyMark.querySelector('.sx-disc');
+    const cuts = storyMark.querySelectorAll('.sx-cut');
     g.set(beats, { opacity: 0, y: 40 });
+    g.set(cuts, { opacity: 0 });
     g.set(disc, { scale: 0, transformOrigin: '50% 50%' });
     g.set(cap, { x: -105, rotation: -18, transformOrigin: '50% 50%' });
     g.set(ring, { x: 105, rotation: 22, transformOrigin: '50% 50%' });
@@ -228,7 +231,7 @@
       .to(beats[1], { opacity: 1, y: 0, duration: 0.5 }, 1.45)
       .to(beats[1], { opacity: 0, y: -40, duration: 0.4 }, 2.6)
       .to(disc, { scale: 1, duration: 0.8, ease: 'power3.out' }, 2.75)
-      .to([cap, ring], { fill: 'var(--surface)', duration: 0.4 }, 2.95)
+      .to(cuts, { opacity: 1, duration: 0.4 }, 2.95)
       .to(beats[2], { opacity: 1, y: 0, duration: 0.5 }, 2.85)
       .fromTo('.sx-halo', { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.8 }, 2.9)
       .to({}, { duration: 0.6 });
@@ -253,9 +256,9 @@
     }
     if (blocks.length) tl.from(blocks, { autoAlpha: 0, y: 32, duration: 1, ease: 'power3.out', stagger: 0.1 }, 0.25);
   });
-  const foot = document.querySelector('.sx-footmark-svg');
-  if (foot) g.fromTo(foot, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, ease: 'none',
-    scrollTrigger: { trigger: '.sx-footmark', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } });
+  const footer = document.querySelector('.sx-footer');
+  if (footer) g.from(footer.querySelectorAll('.sx-footer-brand, .sx-footer-col, .sx-footer-bottom'), { autoAlpha: 0, y: 26, duration: 0.9, ease: 'power3.out', stagger: 0.08,
+    scrollTrigger: { trigger: footer, start: 'top 88%', once: true } });
 
   window.addEventListener('load', () => ST.refresh());
   document.fonts?.ready.then(() => ST.refresh());
