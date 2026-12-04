@@ -499,3 +499,84 @@ body{overflow-x:clip}
 .v13-form-status{font-weight:550}
 .v13-form-status:not([data-state="error"])::before{content:"✓ ";font-weight:700}
 .sx-footer-col a[href="/privacy.html"]{color:var(--sx-jade);opacity:1}
+.sx-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Name story lockup: static layouts (phone, reduced motion) show Sard + logo directly;
+   the pinned scene hides this mark because the flying logo docks there instead. */
+.sx-dock-mark{position:absolute;inset:0;width:100%;height:100%;display:none}
+.sx-story:not(.is-pinned) .sx-dock-mark{display:block}
+.sx-story:not(.is-pinned) .sx-io{display:none}
+
+/* Phone hero: the grounded product card under the actions */
+.sx-core-mobile{margin-top:34px;max-width:420px}
+.sx-core-mobile .sx-tool{width:auto}
+@media (min-width:900px){.sx-core-mobile{display:none}}
+
+/* Phone polish: chip alignment, comfortable footer tap targets */
+@media (max-width:560px){.sx-trust{margin:10px 0 0}}
+@media (max-width:899px){.sx-footer-col a{padding:11px 0;margin:0}.sx-footer-col h3{margin-bottom:6px}}
+@media (max-width:899px){.sx-story-visual{display:none}}
+
+/* ===== Phone layout pass ===== */
+/* Menu: a full-width sheet under the header (the desktop link rule's negative margins collapsed it) */
+@media (max-width:760px){
+  .v13-menu{position:fixed;top:72px;left:14px;right:14px;min-width:0;max-width:none;transform:none;padding:8px;border-radius:18px;
+    background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border:1px solid color-mix(in srgb,currentColor 10%,transparent);box-shadow:0 24px 60px rgba(0,0,0,.28);z-index:80}
+  .v13-menu a,.v13-menu a:nth-child(4),.v13-menu a:nth-child(5){display:block;margin:0!important;padding:15px 16px!important;width:100%;box-sizing:border-box;
+    font-size:17px;letter-spacing:-.01em;opacity:.86;border-radius:12px}
+  .v13-menu a[aria-current="page"]{opacity:1;background:color-mix(in srgb,currentColor 7%,transparent)}
+  .v13-menu a[aria-current="page"]::after{display:none}
+  .v13-menu.is-open{display:flex;animation:sx-sheet .32s cubic-bezier(.16,1,.3,1)}
+}
+@keyframes sx-sheet{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.v13-menu.is-open{animation:none}}
+
+/* Hero actions: labels never break mid-word; the pair wraps cleanly on narrow phones */
+.v13-actions{flex-wrap:wrap;row-gap:16px}
+.v13-primary,.v13-secondary{white-space:nowrap}
+@media (max-width:760px){.v13-menu{width:auto!important;min-width:0!important}}
+@media (max-width:760px){
+  .v13-hero{padding-top:92px!important}   /* clear the header on short phones */
+  .sx-footer{margin-top:0;padding-top:44px}
+  #contact{padding-bottom:40px}
+}
+@media (max-width:400px){
+  .v13-about-detail.sx-lit,.v13-form.sx-lit,.v13-contact-link.sx-lit{padding:24px 22px}
+  .sx-principle{padding:24px 22px 28px}
+  .sx-num{margin-bottom:22px}
+  .sx-tool{padding:16px 16px}
+}
+/* Phones: hero copy in normal flow (absolute + translateY(-50%) centring pushed tall copy under the header) */
+@media (max-width:760px){
+  .v13-hero{min-height:0!important;height:auto!important;padding-bottom:56px!important}
+  .v13-hero .v13-copy{position:relative!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important;padding-top:0!important}
+}
+
+/* ===== Phones: compact sections, no long stacked lists ===== */
+@media (max-width:760px){
+  /* Footer: one compact block */
+  .sx-footer{padding:34px 22px 24px}
+  .sx-footer-top{grid-template-columns:1fr 1fr;gap:20px 18px}
+  .sx-footer-brand{grid-column:1/-1}
+  .sx-footer-lockup{height:24px}
+  .sx-footer-brand p{margin:10px 0 0;max-width:300px;font-size:12.5px;line-height:1.55}
+  .sx-footer-col h3{margin:0 0 6px;font-size:9.5px;letter-spacing:.16em}
+  .sx-footer-col a{font-size:13px;padding:5px 0!important;margin:0}
+  .sx-footer-top>:nth-child(3){grid-column:1/-1;order:5;display:flex;flex-wrap:wrap;column-gap:18px;align-items:baseline}
+  .sx-footer-top>:nth-child(3) h3{flex-basis:100%}
+  .sx-footer-bottom{margin-top:20px;padding-top:14px;flex-direction:row;flex-wrap:wrap;gap:4px 14px;font-size:11px}
+
+  /* Principles: number sits on the title row, tighter copy */
+  .sx-principle-grid{gap:12px}
+  .sx-principle{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:18px 18px 20px}
+  .sx-principle .sx-num{margin:0;font-size:10.5px;padding:3px 8px}
+  .sx-principle h3{margin:0;font-size:17px}
+  .sx-principle p{grid-column:1/-1;margin-top:10px;font-size:14px;line-height:1.6}
+
+  /* Contact: two compact rows instead of tall cards */
+  .v13-contact-grid{gap:10px}
+  .v13-contact-link.sx-lit{padding:16px 18px}
+  .v13-contact-link small{margin-bottom:6px;font-size:10px}
+  .v13-contact-link strong{font-size:20px}
+}
