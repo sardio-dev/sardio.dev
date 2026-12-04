@@ -303,14 +303,15 @@ html.lenis,html.lenis body{height:auto}
 .sx-intro-mark .sx-cap,.sx-intro-mark .sx-ring{fill:#f2efe8}
 .v13-page.is-lit .sx-intro-mark .sx-cap,.v13-page.is-lit .sx-intro-mark .sx-ring{fill:#1c221f}
 .sx-intro-word{position:absolute;top:calc(50% + min(17vw,150px) + 34px);font-family:"Geist Logo",sans-serif;font-weight:500;font-size:20px;letter-spacing:.32em;text-transform:uppercase;opacity:.55}
-.sx-intro-word span{color:#ff5a1f}
+.sx-intro-word{display:flex;overflow:hidden}.sx-intro-word>*{display:inline-block}.sx-intro-word b{color:#ff5a1f;font-weight:inherit}
 
 /* Hero clutter (desktop + motion only; created by motion.js) */
 .sx-motion .v13-hero .v13-relief{opacity:.28}
 .sx-clutter{position:absolute;inset:0;z-index:4;pointer-events:none}
-.sx-w{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 12px/1 "Geist",-apple-system,sans-serif;letter-spacing:-.005em;
+.sx-w{position:absolute;transform:translate(-50%,-50%);will-change:transform,opacity,filter}
+.sx-w-in{display:block;white-space:nowrap;font:500 12px/1 "Geist",-apple-system,sans-serif;letter-spacing:-.005em;
   padding:9px 13px;border-radius:9px;background:color-mix(in srgb,var(--surface) 86%,currentColor 9%);color:color-mix(in srgb,currentColor 78%,transparent);
-  border:1px solid color-mix(in srgb,currentColor 12%,transparent);box-shadow:0 10px 28px rgba(0,0,0,.18);will-change:transform}
+  border:1px solid color-mix(in srgb,currentColor 12%,transparent);box-shadow:0 10px 28px rgba(0,0,0,.18)}
 .sx-w-pill,.sx-w-badge{border-radius:99px}
 .sx-w-badge{padding:6px 9px;font-weight:650}
 .sx-w-ai{border-color:color-mix(in srgb,#ff5a1f 45%,transparent);color:color-mix(in srgb,#ff5a1f 80%,currentColor)}
@@ -387,3 +388,26 @@ html.lenis,html.lenis body{height:auto}
   border-top:1px solid color-mix(in srgb,currentColor 7%,transparent)}
 @media (max-width:900px){.sx-footer{padding:52px 34px 36px}.sx-footer-top{grid-template-columns:1fr 1fr;gap:36px}.sx-footer-brand{grid-column:1/-1}}
 @media (max-width:520px){.sx-footer-top{grid-template-columns:1fr}.sx-footer-bottom{flex-direction:column}}
+
+/* Motion pre-states (set by the inline <head> script; motion.js takes over) */
+.sx-cover{display:none}
+.sx-intro-pending .sx-cover{display:block;position:fixed;inset:0;z-index:250;background:var(--surface)}
+.sx-js #heroTitle>span,.sx-js .v13-kicker,.sx-js .v13-body,.sx-js .v13-product-teaser,.sx-js .v13-actions>*,.sx-js .v13-menu,.sx-js .v13-theme-toggle{opacity:0}
+
+/* One easing family for interface transitions: quick to respond, long gentle settle */
+:root{--sx-ease:cubic-bezier(.16,1,.3,1);--sx-ease-in:cubic-bezier(.55,0,1,.45)}
+.v13-primary{transition:transform .45s var(--sx-ease),box-shadow .45s var(--sx-ease),background-color .3s var(--sx-ease)}
+.v13-primary:hover{transform:translateY(-2px)}
+.v13-primary:active{transform:translateY(0) scale(.985);transition-duration:.12s}
+.v13-secondary b{transition:transform .45s var(--sx-ease)}
+.v13-contact-link strong{transition:background-size .7s var(--sx-ease)}
+.sx-footer-col a{transition:opacity .3s var(--sx-ease),color .3s var(--sx-ease)}
+.v13-menu a{transition:opacity .3s var(--sx-ease),color .3s var(--sx-ease)}
+.sx-glow{transition:opacity .45s var(--sx-ease)}
+.v13-site-header::before{transition:opacity .7s var(--sx-ease)}
+.sx-heading-lit{transition:text-shadow 1.2s var(--sx-ease)}
+@media (prefers-reduced-motion:reduce){.v13-primary,.v13-secondary b,.v13-contact-link strong,.sx-footer-col a,.sx-glow,.v13-site-header::before{transition:none!important}}
+.sx-principle-grid{grid-template-columns:repeat(4,1fr)}
+.sx-principle h3{font-size:20px}
+@media (max-width:1180px){.sx-principle-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.sx-principle-grid{grid-template-columns:1fr}}

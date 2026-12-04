@@ -17,7 +17,17 @@ test("motion libraries are self-hosted and deferred (no CDN, no render blocking)
 test("motion layer turns itself off for reduced motion", async () => {
   const js = await read("../src/motion.js");
   assert.match(js, /prefers-reduced-motion: reduce/);
-  assert.match(js, /if \(reduce\) return;/);
+  assert.match(js, /if \(!g \|\| !page \|\| reduce\) \{ release\(\); return; \}/);
+});
+
+test("pre-states are set before first paint and always released", async () => {
+  const html = await read("../src/index.html");
+  const head = html.slice(0, html.indexOf("</head>"));
+  assert.match(head, /classList\.add\('sx-js'\)/, "inline head script sets the pre-state class");
+  assert.match(head, /prefers-reduced-motion: reduce/, "inline script skips pre-states for reduced motion");
+  assert.match(head, /setTimeout\(function\(\)\{if\(d\.classList\.contains\('sx-js'\)\)/, "fail-safe reveals the page if motion.js never runs");
+  const js = await read("../src/motion.js");
+  assert.match(js, /root\.classList\.remove\('sx-js'\)/);
 });
 
 test("name story and principles are real markup, and the name is told once", async () => {
