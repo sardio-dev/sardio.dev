@@ -214,6 +214,8 @@
     }
     syncRigToLamp();
     rig.style.transform = `rotate(${angle}deg)`;
+    // Expose the live beam angle so motion.js can light text where the beam actually falls.
+    (window.SardioLamp = window.SardioLamp || { aim: null }).angle = angle;
     const shadowX = clamp(-angle * .62, -28, 28);
     page.style.setProperty('--shadow-x', `${shadowX}px`);
     page.style.setProperty('--shadow-wide', `${shadowX * 1.7}px`);

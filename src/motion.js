@@ -255,6 +255,15 @@
     const beats = story.querySelectorAll('.sx-beat');
     const cap = storyMark.querySelector('.sx-cap'), ring = storyMark.querySelector('.sx-ring'), disc = storyMark.querySelector('.sx-disc');
     const cuts = storyMark.querySelectorAll('.sx-cut');
+    const io = story.querySelector('.sx-io'), dock = story.querySelector('.sx-dock');
+    // FLIP target: the formed logo docks after "Sard", replacing "IO" (measured untransformed, so refresh-safe).
+    const dockTo = (k) => () => {
+      const s = g.getProperty(storyMark, 'scale') || 1, mx = g.getProperty(storyMark, 'x'), my = g.getProperty(storyMark, 'y');
+      const r = storyMark.getBoundingClientRect(), d = dock.getBoundingClientRect();
+      const cx = r.left + r.width / 2 - mx, cy = r.top + r.height / 2 - my;
+      return k === 'x' ? d.left + d.width / 2 - cx : k === 'y' ? d.top + d.height / 2 - cy : d.width / (r.width / s);
+    };
+    g.set(storyMark, { transformOrigin: '50% 50%' });
     const beatIn = { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.55, ease: EASE.soft };
     const beatOut = { opacity: 0, y: -20, filter: 'blur(6px)', duration: 0.45, ease: EASE.exit };
     g.set(beats, { opacity: 0, y: 36, filter: 'blur(8px)' });
@@ -262,7 +271,7 @@
     g.set(disc, { scale: 0.6, opacity: 0, transformOrigin: '50% 50%' });
     g.set(cap, { x: -105, rotation: -14, transformOrigin: '50% 50%' });
     g.set(ring, { x: 105, rotation: 18, transformOrigin: '50% 50%' });
-    g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: '+=260%', pin: '.sx-stage', scrub: 1.2 } })
+    const st = g.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: '+=320%', pin: '.sx-stage', scrub: 1.2, invalidateOnRefresh: true } })
       .to(beats[0], beatIn, 0)
       .to(beats[0], beatOut, 1.15)
       .to([cap, ring], { x: 0, rotation: 0, duration: 1.1, ease: EASE.move }, 1.25)
@@ -271,8 +280,13 @@
       .to(disc, { scale: 1, opacity: 1, duration: 0.85, ease: EASE.enter }, 2.7)
       .to(cuts, { opacity: 1, duration: 0.45, ease: EASE.soft }, 2.9)
       .to(beats[2], beatIn, 2.9)
-      .fromTo('.sx-halo', { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.9, ease: EASE.soft }, 2.95)
-      .to({}, { duration: 0.6 });
+      .fromTo('.sx-halo', { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.9, ease: EASE.soft }, 2.95);
+    if (io && dock) {
+      st.to(io, { opacity: 0, x: 14, filter: 'blur(6px)', duration: 0.45, ease: EASE.exit }, 3.55)
+        .to('.sx-halo', { autoAlpha: 0, scale: 0.8, duration: 0.6, ease: EASE.soft }, 3.55)
+        .to(storyMark, { x: dockTo('x'), y: dockTo('y'), scale: dockTo('s'), duration: 1.05, ease: EASE.move }, 3.6);
+    }
+    st.to({}, { duration: 0.6 });
   }
 
   /* ---------- 6. Reading reveals: a distinct treatment per element type ---------- */
@@ -296,7 +310,41 @@
     if (leads.length) tl.from(leads, { autoAlpha: 0, y: 12, duration: 1 }, 0.35);
     if (cards.length) tl.from(cards, { autoAlpha: 0, y: 34, scale: 0.985, filter: 'blur(6px)', duration: DUR.card,
       stagger: 0.09, clearProps: 'filter,transform' }, 0.4);
+    // One scene per screen: each section recedes softly as it leaves (the last one hands off to the footer).
+    const inner = section.querySelector('.v13-section-inner');
+    if (desktop && inner && section.id !== 'contact') g.to(inner, { opacity: 0.18, y: -36, ease: 'none',
+      scrollTrigger: { trigger: section, start: 'bottom 72%', end: 'bottom 12%', scrub: 0.8 } });
   });
+
+  /* ---------- 7. Orange serif text catches the beam ---------- */
+  // Leaf text elements (SplitText words, or the element itself) get a warm gradient fill; a golden glint
+  // sits wherever the lamp's actual beam crosses them, computed from the live beam angle.
+  const glints = [];
+  document.querySelectorAll('.sx-serif').forEach((el) => {
+    const leaves = [...el.querySelectorAll('*')].filter((n) => !n.children.length && n.textContent.trim());
+    (leaves.length ? leaves : [el]).forEach((n) => { n.classList.add('sx-glint'); glints.push({ el: n, x: 0, y: 0, k: 0 }); });
+  });
+  if (glints.length && lamp) {
+    const shine = () => {
+      const lr = lamp.getBoundingClientRect(), lx = lr.left + lr.width / 2, ly = lr.top + lr.height / 2;
+      const a = ((window.SardioLamp && window.SardioLamp.angle) || 0) * Math.PI / 180;
+      const ux = -Math.sin(a), uy = Math.cos(a), vh = innerHeight;
+      glints.forEach((o) => {
+        const r = o.el.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) return;
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const t = Math.max(0, (cx - lx) * ux + (cy - ly) * uy);           // distance along the beam
+        const px = lx + ux * t, py = ly + uy * t;                          // nearest point on the beam axis
+        const off = Math.hypot(cx - px, cy - py), spread = 60 + t * 0.3;   // the cone widens with distance
+        const k = t > 0 ? Math.exp(-((off / spread) ** 2)) : 0;
+        o.x += (px - r.left - o.x) * 0.12; o.y += (py - r.top - o.y) * 0.12; o.k += (k - o.k) * 0.08;
+        const s = o.el.style;
+        s.setProperty('--sx-gx', `${o.x.toFixed(1)}px`); s.setProperty('--sx-gy', `${o.y.toFixed(1)}px`); s.setProperty('--sx-glint', o.k.toFixed(3));
+      });
+      requestAnimationFrame(shine);
+    };
+    requestAnimationFrame(shine);
+  }
   const footer = document.querySelector('.sx-footer-top');
   if (footer) g.from(footer, { autoAlpha: 0, y: 24, duration: 1.1, scrollTrigger: { trigger: footer, start: 'top 92%', once: true } });
 

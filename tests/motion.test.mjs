@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import test from "node:test";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+test("site scripts parse (a syntax error would silently disable all motion)", () => {
+  for (const f of ["main.js", "motion.js"]) {
+    execFileSync(process.execPath, ["--check", fileURLToPath(new URL(`../src/${f}`, import.meta.url))]);
+  }
+});
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
