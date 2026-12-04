@@ -148,7 +148,7 @@
     const core = layer.querySelector('.sx-core-mark');
     g.set(widgets, { autoAlpha: 0 });
     g.set(['.sx-cap1', '.sx-cap2', '.sx-tool'], { autoAlpha: 0 });
-    g.set(core, { autoAlpha: 0, scale: 0.72, filter: 'blur(10px)', transformOrigin: '50% 50%' });
+    g.set(core, { autoAlpha: 0, scale: 0.72, transformOrigin: '50% 50%' });
 
     // Calm ambient drift on an inner wrapper (so scroll transforms on the outer never fight it); paused off-screen.
     const drift = inners.map((el, i) => g.to(el, { y: (i % 2 ? -1 : 1) * (3 + (i % 3)), x: (i % 3 - 1) * 3, duration: 4.5 + (i % 5) * 0.6,
@@ -162,9 +162,8 @@
     const order = widgets.map((w, i) => ({ w, i, t: (dist[i] / maxD) * 0.55 })).sort((a, b) => a.t - b.t);
 
     heroIn = () => {
-      g.fromTo(widgets, { autoAlpha: 0, y: 14, scale: 0.96, filter: 'blur(8px)' },
-        { autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: DUR.card, ease: EASE.enter,
-          stagger: { each: 0.045, from: 'random' }, clearProps: 'filter' });
+      g.fromTo(widgets, { autoAlpha: 0, y: 14, scale: 0.96 },
+        { autoAlpha: 1, y: 0, scale: 1, duration: DUR.card, ease: EASE.enter, stagger: { each: 0.045, from: 'random' } });
       g.fromTo('.sx-cap1', { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.9, delay: 0.5 });
     };
 
@@ -174,14 +173,14 @@
       tl.to(w, {
         x: () => { const a = coreBox(), b = w.getBoundingClientRect(); return a.left + a.width / 2 - (b.left + b.width / 2) + g.getProperty(w, 'x'); },
         y: () => { const a = coreBox(), b = w.getBoundingClientRect(); return a.top + a.height / 2 - (b.top + b.height / 2) + g.getProperty(w, 'y'); },
-        scale: 0.18, rotation: (i % 2 ? 1 : -1) * 8, autoAlpha: 0, filter: 'blur(6px)', ease: EASE.move, duration: 1,
+        scale: 0.18, rotation: (i % 2 ? 1 : -1) * 8, autoAlpha: 0, ease: EASE.move, duration: 1,
       }, t);
     });
     tl.to('.sx-cap1', { autoAlpha: 0, y: -10, duration: DUR.exit, ease: EASE.exit }, 0.15)
       .to('.v13-relief', { opacity: 1, duration: 0.9, ease: EASE.soft }, 0.7)
-      .to(core, { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 0.8, ease: EASE.enter }, 1.15)
+      .to(core, { autoAlpha: 1, scale: 1, duration: 0.8, ease: EASE.enter }, 1.15)
       .fromTo('.sx-cap2', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 1.45)
-      .fromTo('.sx-tool', { autoAlpha: 0, y: 22, filter: 'blur(8px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.8 }, 1.55)
+      .fromTo('.sx-tool', { autoAlpha: 0, y: 22, scale: 0.98 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.8 }, 1.55)
       .fromTo('.sx-answer', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.8, ease: 'none' }, 1.95)
       .to({}, { duration: 0.45 });
 
@@ -248,6 +247,23 @@
     playHero(0.1);
   }
 
+  /* ---------- 4b. About: holds centred while the paragraph lights word by word ---------- */
+  // Created before the story pin so ScrollTrigger computes positions in page order.
+  const about = document.getElementById('about');
+  const why = document.querySelector('.v13-about-intro p');
+  if (why) {
+    const words = window.SplitText.create(why, { type: 'words' }).words;
+    if (about && desktop) {
+      const read = words.length * 0.1 + 0.7;
+      g.timeline({ scrollTrigger: { trigger: about, start: 'top top', end: '+=140%', pin: true, scrub: 0.8, anticipatePin: 1 } })
+        .fromTo(words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.1, duration: 0.7 })
+        .to({}, { duration: read * 0.3 });   // a short hold with the whole paragraph lit, then release
+    } else {
+      g.fromTo(words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.1,
+        scrollTrigger: { trigger: why, start: 'top 80%', end: 'bottom 50%', scrub: 0.8 } });
+    }
+  }
+
   /* ---------- 5. Behind the name: pinned story ---------- */
   const story = document.querySelector('.sx-story');
   if (story && desktop) {
@@ -264,9 +280,9 @@
       return k === 'x' ? d.left + d.width / 2 - cx : k === 'y' ? d.top + d.height / 2 - cy : d.width / (r.width / s);
     };
     g.set(storyMark, { transformOrigin: '50% 50%' });
-    const beatIn = { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.55, ease: EASE.soft };
-    const beatOut = { opacity: 0, y: -20, filter: 'blur(6px)', duration: 0.45, ease: EASE.exit };
-    g.set(beats, { opacity: 0, y: 36, filter: 'blur(8px)' });
+    const beatIn = { opacity: 1, y: 0, duration: 0.55, ease: EASE.soft };
+    const beatOut = { opacity: 0, y: -20, duration: 0.45, ease: EASE.exit };
+    g.set(beats, { opacity: 0, y: 36 });
     g.set(cuts, { opacity: 0 });
     g.set(disc, { scale: 0.6, opacity: 0, transformOrigin: '50% 50%' });
     g.set(cap, { x: -105, rotation: -14, transformOrigin: '50% 50%' });
@@ -282,7 +298,7 @@
       .to(beats[2], beatIn, 2.9)
       .fromTo('.sx-halo', { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.9, ease: EASE.soft }, 2.95);
     if (io && dock) {
-      st.to(io, { opacity: 0, x: 14, filter: 'blur(6px)', duration: 0.45, ease: EASE.exit }, 3.55)
+      st.to(io, { opacity: 0, x: 14, duration: 0.45, ease: EASE.exit }, 3.55)
         .to('.sx-halo', { autoAlpha: 0, scale: 0.8, duration: 0.6, ease: EASE.soft }, 3.55)
         .to(storyMark, { x: dockTo('x'), y: dockTo('y'), scale: dockTo('s'), duration: 1.05, ease: EASE.move }, 3.6);
     }
@@ -290,12 +306,6 @@
   }
 
   /* ---------- 6. Reading reveals: a distinct treatment per element type ---------- */
-  const why = document.querySelector('.v13-about-intro p');
-  if (why) {
-    const words = window.SplitText.create(why, { type: 'words' }).words;
-    g.fromTo(words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.1,
-      scrollTrigger: { trigger: why, start: 'top 80%', end: 'bottom 50%', scrub: 0.8 } });
-  }
   document.querySelectorAll('.v13-section').forEach((section) => {
     const heading = section.querySelector('h2');
     const eyebrow = section.querySelector('.v13-eyebrow');
@@ -308,8 +318,7 @@
       tl.from(split.words, { yPercent: 115, duration: DUR.text, ease: EASE.text, stagger: 0.04 }, 0.05);
     }
     if (leads.length) tl.from(leads, { autoAlpha: 0, y: 12, duration: 1 }, 0.35);
-    if (cards.length) tl.from(cards, { autoAlpha: 0, y: 34, scale: 0.985, filter: 'blur(6px)', duration: DUR.card,
-      stagger: 0.09, clearProps: 'filter,transform' }, 0.4);
+    if (cards.length) tl.from(cards, { autoAlpha: 0, y: 34, scale: 0.985, duration: DUR.card, stagger: 0.09, clearProps: 'transform' }, 0.4);
     // One scene per screen: each section recedes softly as it leaves (the last one hands off to the footer).
     const inner = section.querySelector('.v13-section-inner');
     if (desktop && inner && section.id !== 'contact') g.to(inner, { opacity: 0.18, y: -36, ease: 'none',
@@ -338,8 +347,12 @@
         const off = Math.hypot(cx - px, cy - py), spread = 60 + t * 0.3;   // the cone widens with distance
         const k = t > 0 ? Math.exp(-((off / spread) ** 2)) : 0;
         o.x += (px - r.left - o.x) * 0.12; o.y += (py - r.top - o.y) * 0.12; o.k += (k - o.k) * 0.08;
+        // Write only visible changes: each write repaints gradient-clipped text.
+        const key = `${Math.round(o.x)}|${Math.round(o.y)}|${o.k.toFixed(2)}`;
+        if (o.key === key) return;
+        o.key = key;
         const s = o.el.style;
-        s.setProperty('--sx-gx', `${o.x.toFixed(1)}px`); s.setProperty('--sx-gy', `${o.y.toFixed(1)}px`); s.setProperty('--sx-glint', o.k.toFixed(3));
+        s.setProperty('--sx-gx', `${Math.round(o.x)}px`); s.setProperty('--sx-gy', `${Math.round(o.y)}px`); s.setProperty('--sx-glint', o.k.toFixed(2));
       });
       requestAnimationFrame(shine);
     };

@@ -482,3 +482,20 @@ body{overflow-x:clip}
 .sx-answer code{color:var(--sx-jade)!important}
 .sx-verified{margin-top:12px;font:500 11.5px/1.4 "Geist",sans-serif;letter-spacing:.02em;color:var(--sx-jade)}
 .v13-field input:focus-visible{outline:none!important;box-shadow:0 1px 0 0 var(--sx-jade)}
+
+/* Performance: composited layers for what animates; no filter hints */
+.sx-w{will-change:transform,opacity}
+.sx-motion .v13-hero .v13-relief{will-change:opacity}
+
+/* Jade, more present: trust markers become tinted chips, not just thin text */
+.v13-page{--sx-jade:#3ee6c5;--sx-jade-bg:rgba(62,230,197,.12);--sx-jade-line:rgba(62,230,197,.38)}
+.v13-page.is-lit{--sx-jade:#0a7d69;--sx-jade-bg:rgba(10,125,105,.09);--sx-jade-line:rgba(10,125,105,.32)}
+.sx-trust{display:inline-flex;align-items:center;gap:7px;margin-left:6px;padding:3px 11px 3px 9px;border-radius:99px;
+  background:var(--sx-jade-bg);border:1px solid var(--sx-jade-line);color:var(--sx-jade);font-weight:550}
+.sx-trust::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sx-jade);box-shadow:0 0 10px var(--sx-jade)}
+.sx-num{display:inline-block;width:fit-content;padding:4px 10px;border-radius:99px;background:var(--sx-jade-bg);border:1px solid var(--sx-jade-line);
+  color:var(--sx-jade);font-weight:600}
+.sx-verified{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--sx-jade-bg);border:1px solid var(--sx-jade-line);font-weight:600}
+.v13-form-status{font-weight:550}
+.v13-form-status:not([data-state="error"])::before{content:"✓ ";font-weight:700}
+.sx-footer-col a[href="/privacy.html"]{color:var(--sx-jade);opacity:1}
