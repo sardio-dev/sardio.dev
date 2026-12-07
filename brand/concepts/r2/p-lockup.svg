@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256"><defs><clipPath id="l2"><rect x="66" y="108" width="52" height="56"/></clipPath><clipPath id="r2"><rect x="138" y="92" width="52" height="56"/></clipPath></defs>
+<g fill="none" stroke-width="22">
+<g stroke="#000"><rect x="44" y="52" width="120" height="84" rx="42"/></g>
+<g stroke="#fff" stroke-width="38" clip-path="url(#l2)"><rect x="92" y="120" width="120" height="84" rx="42"/></g><g stroke="#000"><rect x="92" y="120" width="120" height="84" rx="42"/></g>
+<g stroke="#fff" stroke-width="38" clip-path="url(#r2)"><rect x="44" y="52" width="120" height="84" rx="42"/></g><g stroke="#000" clip-path="url(#r2)"><rect x="44" y="52" width="120" height="84" rx="42"/></g></g><text x="290" y="168" font-family="Helvetica Neue, Helvetica, Arial" font-weight="500" font-size="120" letter-spacing="-3" fill="#000">sardio</text></svg>

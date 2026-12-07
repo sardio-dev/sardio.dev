@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256"><defs><clipPath id="t"><rect width="256" height="128"/></clipPath><clipPath id="b"><rect y="128" width="256" height="128"/></clipPath></defs>
+<g transform="translate(-16 0)" fill="none">
+<rect x="64" y="52" width="48" height="152" rx="24" stroke="#000" stroke-width="22"/>
+<circle cx="164" cy="128" r="58" stroke="#fff" stroke-width="40" clip-path="url(#t)"/>
+<circle cx="164" cy="128" r="58" stroke="#000" stroke-width="22"/>
+<rect x="64" y="52" width="48" height="152" rx="24" stroke="#fff" stroke-width="40" clip-path="url(#b)"/>
+<rect x="64" y="52" width="48" height="152" rx="24" stroke="#000" stroke-width="22" clip-path="url(#b)"/></g><text x="290" y="168" font-family="Helvetica Neue, Helvetica, Arial" font-weight="500" font-size="120" letter-spacing="-3" fill="#000">sardio</text></svg>
