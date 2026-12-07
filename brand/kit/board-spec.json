@@ -1,0 +1,49 @@
+{
+  "brand": "SardIO",
+  "tagline": "AI should make software more useful, not more complicated.",
+  "brief": "An independent AI product studio building simple, single-purpose web and mobile tools. The name joins Sard (سرد), structured narrative flow, and the craft of linking rings, with IO, the language of software.",
+  "adjectives": [
+    "simple",
+    "quiet",
+    "structured",
+    "useful"
+  ],
+  "industry": "software",
+  "mockups": [
+    "website",
+    "app-icon",
+    "readme",
+    "terminal",
+    "social",
+    "business-card"
+  ],
+  "nav": [
+    "Products",
+    "About",
+    "Early access"
+  ],
+  "brand_color": "#ff5a1f",
+  "greyscale": false,
+  "final": true,
+  "designer": "SardIO",
+  "concepts": [
+    {
+      "name": "Linked IO",
+      "symbol": "symbol/sardio-symbol.svg",
+      "lockup": "lockup/sardio-horizontal.svg",
+      "stacked": "lockup/sardio-stacked.svg",
+      "avatar": "symbol/sardio-symbol.svg",
+      "idea": "An I and an O, linked like chain-mail rings: sard (سرد) is the craft of linking rings, and IO is software.",
+      "rationale": [
+        "Name-driven: the mark is literally the IO in SardIO, so 'sard' + mark spells the name",
+        "One clear idea, no AI clichés (no sparkles, brains or nodes)",
+        "Owns the sardio.dev orange; works in one colour, reversed and at 16 px (small-size cut)"
+      ],
+      "symbol_on_tile": "symbol/sardio-links-white.svg",
+      "symbol_on_dark": "symbol/sardio-symbol.svg",
+      "lockup_on_dark": "lockup/sardio-horizontal-reversed.svg",
+      "stacked_on_dark": "lockup/sardio-stacked-reversed.svg"
+    }
+  ],
+  "recommendation": "Final: Linked IO in the orange disc, set as sard + mark in Geist Medium."
+}
